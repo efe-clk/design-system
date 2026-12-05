@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Republic of Makers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../build/tokens.css">
+<style>
+/* VOICE: atölye defteri, kısa ve teknik
+   IDEA: sayfa bir devre kartı gibi; bölümler hatlarla bağlı
+   PICTURE: ROM çipli, ışıkları yanan bir PCB
+   COLOUR and TYPE: tasarım sisteminin kendisi; Inter + JetBrains Mono
+   LAYOUT: tam genişlik bantlar, 1200px içerik */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--semantic-bg);color:var(--semantic-text);font-family:var(--font-family-sans);font-size:var(--font-size-base);line-height:var(--font-line-height-relaxed);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:var(--size-page-max);margin:0 auto;padding:0 var(--space-8)}
+@media(max-width:640px){.wrap{padding:0 var(--space-4)}}
+.band{padding:var(--space-16) 0;border-top:var(--border-width-default) solid var(--semantic-border)}
+h1,h2,h3{font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-tight);letter-spacing:-0.02em;text-wrap:balance}
+h2{font-size:clamp(var(--font-size-2xl),3vw,var(--font-size-4xl));margin-bottom:var(--space-2)}
+.sub{color:var(--semantic-text-muted);margin-bottom:var(--space-8);max-width:var(--size-content-max)}
+.mono{font-family:var(--font-family-mono)}
+.muted{color:var(--semantic-text-muted)}
+.sample{font-size:var(--font-size-xs);color:var(--semantic-text-disabled)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--size-control-lg);padding:0 var(--space-6);border-radius:var(--radius-md);font:inherit;font-size:var(--font-size-base);font-weight:var(--font-weight-medium);border:var(--border-width-default) solid transparent;cursor:pointer;text-decoration:none;transition:background var(--motion-transition-hover),border-color var(--motion-transition-hover),transform var(--motion-transition-hover)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(0.97)}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow:var(--shadow-glow)}
+.btn-primary{background:var(--semantic-accent);color:var(--semantic-on-accent)}
+.btn-primary:hover{background:var(--semantic-accent-hover)}
+.btn-secondary{color:var(--semantic-text);border-color:var(--semantic-border-strong)}
+.btn-secondary:hover{background:var(--semantic-surface-hover)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:2px var(--space-3);border-radius:var(--radius-full);background:var(--semantic-accent-2-tint);color:var(--semantic-accent-2-text);font-size:var(--font-size-xs);font-weight:var(--font-weight-medium);white-space:nowrap}
+.badge.p{background:var(--semantic-accent-tint);color:var(--semantic-link)}
+.badge.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--semantic-accent-2)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity var(--motion-duration-page) var(--motion-easing-enter),transform var(--motion-duration-page) var(--motion-easing-enter);transition-delay:calc(var(--i,0) * 40ms)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--semantic-bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:var(--border-width-default) solid var(--semantic-border)}
+.nav .wrap{display:flex;align-items:center;gap:var(--space-6);height:64px}
+.logo{display:flex;align-items:center;gap:var(--space-3);color:var(--semantic-text);text-decoration:none;font-weight:var(--font-weight-semibold)}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-md);background:var(--semantic-accent);color:var(--semantic-on-accent);font-family:var(--font-family-mono);font-size:var(--font-size-xs)}
+.links{display:flex;gap:var(--space-1);margin-left:auto}
+.links a{color:var(--semantic-text-muted);text-decoration:none;font-size:var(--font-size-sm);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);transition:color var(--motion-transition-hover),background var(--motion-transition-hover)}
+.links a:hover{color:var(--semantic-text);background:var(--semantic-surface-hover)}
+.nav .btn{height:var(--size-control);padding:0 var(--space-4);font-size:var(--font-size-sm)}
+@media(max-width:760px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>ROM</b>Republic of Makers</a>
+    <nav class="links" aria-label="Ana menü"><a href="#projeler">Projeler</a><a href="#haberler">Haberler</a><a href="#forum">Forum</a><a href="#blog">Blog</a></nav>
+    <a class="btn btn-primary" href="#katil">Katıl</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:var(--space-16) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space-12);align-items:center}
+.hero h1{font-size:clamp(var(--font-size-4xl),5.5vw,56px);line-height:1.05;margin:var(--space-4) 0}
+.hero p{font-size:var(--font-size-lg);color:var(--semantic-text-muted);max-width:520px;margin-bottom:var(--space-8)}
+.hero .row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.board{aspect-ratio:5/4;width:100%}
+.board svg{width:100%;height:100%;display:block}
+.trace{fill:none;stroke:var(--color-purple-600);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s var(--motion-easing-enter) forwards}
+.trace.o{stroke:var(--color-orange-500)}
+.led{animation:blink 2.4s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.board{order:-1;max-width:520px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge dot">Topluluk açık</span>
+      <h1>Yapanların cumhuriyeti</h1>
+      <p>Donanım, yazılım ve aradaki her şeyi kendi elleriyle yapanlar için bir topluluk. Projeni paylaş, takıldığın yeri sor, başkasının devresinden öğren.</p>
+      <div class="row"><a class="btn btn-primary" href="#katil">Topluluğa katıl</a><a class="btn btn-secondary" href="#projeler">Projelere göz at</a></div>
+    </div>
+    <div class="board" aria-hidden="true">
+      <svg viewBox="0 0 500 400">
+        <rect x="10" y="10" width="480" height="380" rx="18" fill="var(--color-gray-900)" stroke="var(--color-gray-800)" stroke-width="2"/>
+        <g fill="var(--color-gray-700)"><circle cx="34" cy="34" r="7"/><circle cx="466" cy="34" r="7"/><circle cx="34" cy="366" r="7"/><circle cx="466" cy="366" r="7"/></g>
+        <path class="trace" d="M40 120 H130 L160 150 H190"/>
+        <path class="trace" d="M40 200 H190" style="animation-delay:.15s"/>
+        <path class="trace" d="M40 280 H120 L150 250 H190" style="animation-delay:.3s"/>
+        <path class="trace" d="M310 150 H360 L390 120 H440 V80" style="animation-delay:.2s"/>
+        <path class="trace o" d="M310 200 H460" style="animation-delay:.45s"/>
+        <path class="trace" d="M310 250 H370 L400 280 V330 H440" style="animation-delay:.35s"/>
+        <path class="trace o" d="M230 110 V60 H300" style="animation-delay:.55s"/>
+        <path class="trace" d="M270 290 V340 H200" style="animation-delay:.6s"/>
+        <g fill="var(--color-gray-700)">
+          <rect x="182" y="132" width="14" height="10" rx="2"/><rect x="182" y="157" width="14" height="10" rx="2"/><rect x="182" y="195" width="14" height="10" rx="2"/><rect x="182" y="245" width="14" height="10" rx="2"/>
+          <rect x="304" y="145" width="14" height="10" rx="2"/><rect x="304" y="195" width="14" height="10" rx="2"/><rect x="304" y="245" width="14" height="10" rx="2"/>
+        </g>
+        <rect x="190" y="110" width="120" height="180" rx="10" fill="var(--color-black)" stroke="var(--color-gray-700)" stroke-width="2"/>
+        <rect x="196" y="116" width="108" height="6" rx="3" fill="var(--color-gray-850)"/>
+        <circle cx="206" cy="134" r="5" fill="var(--color-gray-700)"/>
+        <text x="250" y="208" text-anchor="middle" fill="var(--color-gray-100)" font-family="JetBrains Mono, monospace" font-size="30" font-weight="500">ROM</text>
+        <text x="250" y="232" text-anchor="middle" fill="var(--color-gray-500)" font-family="JetBrains Mono, monospace" font-size="11">MKR-2026</text>
+        <rect x="372" y="300" width="70" height="44" rx="6" fill="var(--color-gray-850)" stroke="var(--color-gray-700)"/>
+        <g class="led"><circle cx="440" cy="80" r="9" fill="var(--color-purple-400)"/><circle cx="440" cy="80" r="16" fill="var(--color-purple-600)" opacity=".25"/></g>
+        <g class="led" style="animation-delay:.8s"><circle cx="460" cy="200" r="9" fill="var(--color-orange-500)"/><circle cx="460" cy="200" r="16" fill="var(--color-orange-500)" opacity=".25"/></g>
+        <g class="led" style="animation-delay:1.6s"><circle cx="300" cy="60" r="7" fill="var(--color-orange-300)"/></g>
+        <g fill="var(--color-gray-500)" font-family="JetBrains Mono, monospace" font-size="10"><text x="44" y="112">GPIO</text><text x="44" y="192">I2C</text><text x="44" y="272">UART</text><text x="380" y="326">USB-C</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-4)}
+.card{display:flex;flex-direction:column;gap:var(--space-2);background:var(--component-card-bg);border:var(--border-width-default) solid var(--component-card-border);border-radius:var(--component-card-radius);padding:var(--component-card-padding);color:inherit;text-decoration:none;transition:background var(--motion-transition-hover),border-color var(--motion-transition-hover),transform var(--motion-transition-hover),opacity var(--motion-duration-page) var(--motion-easing-enter)}
+.card:hover{background:var(--semantic-surface-hover);border-color:var(--semantic-border-strong);transform:translateY(-2px)}
+.card h3{font-size:var(--font-size-lg);font-weight:var(--font-weight-medium);margin-top:var(--space-2)}
+.card p{font-size:var(--font-size-sm);color:var(--semantic-text-muted);line-height:var(--font-line-height-normal);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
+.tag{font-family:var(--font-family-mono);font-size:var(--font-size-xs);color:var(--semantic-text-muted);background:var(--semantic-bg-raised);border:var(--border-width-default) solid var(--semantic-border);padding:0 var(--space-2);border-radius:var(--radius-sm)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-6)}
+.chip{height:var(--size-control-sm);padding:0 var(--space-3);border-radius:var(--radius-full);border:var(--border-width-default) solid var(--semantic-border-strong);background:transparent;color:var(--semantic-text-muted);font:inherit;font-size:var(--font-size-sm);cursor:pointer;transition:all var(--motion-transition-hover)}
+.chip:hover{color:var(--semantic-text)}
+.chip[aria-pressed=true]{background:var(--semantic-accent-tint);border-color:var(--semantic-accent);color:var(--semantic-link)}
+.empty{grid-column:1/-1;padding:var(--space-12);text-align:center;color:var(--semantic-text-muted);border:var(--border-width-default) dashed var(--semantic-border-strong);border-radius:var(--radius-lg)}
+</style>
+<section class="band" id="projeler">
+  <div class="wrap">
+    <h2>Topluluk projeleri</h2>
+    <p class="sub">Üyelerin yaptığı, açık kaynak ve çalışan şeyler.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="projects"></div>
+    <p class="sample" style="margin-top:var(--space-4)">Bu sayfadaki proje, haber, konu ve yazılar örnek içeriktir.</p>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.news{list-style:none;padding:0;display:flex;flex-direction:column}
+.news li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--space-4);padding:var(--space-4) 0;border-bottom:var(--border-width-default) solid var(--semantic-border)}
+.news time{font-family:var(--font-family-mono);font-size:var(--font-size-xs);color:var(--semantic-accent-2-text);white-space:nowrap;padding-top:3px}
+.news b{display:block;font-weight:var(--font-weight-medium);margin-bottom:2px}
+.news span{font-size:var(--font-size-sm);color:var(--semantic-text-muted);line-height:var(--font-line-height-normal)}
+.threads{display:flex;flex-direction:column;gap:var(--space-2)}
+.thread{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--semantic-surface);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-md);color:inherit;text-decoration:none;transition:background var(--motion-transition-hover),border-color var(--motion-transition-hover),opacity var(--motion-duration-page) var(--motion-easing-enter),transform var(--motion-duration-page) var(--motion-easing-enter)}
+.thread:hover{background:var(--semantic-surface-hover);border-color:var(--semantic-border-strong)}
+.av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--semantic-bg-raised);border:var(--border-width-default) solid var(--semantic-border-strong);font-size:var(--font-size-xs);font-weight:var(--font-weight-medium);color:var(--semantic-link)}
+.thread .t{flex:1;min-width:0}
+.thread .t b{display:block;font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread .t small{font-size:var(--font-size-xs);color:var(--semantic-text-muted)}
+.cnt{font-family:var(--font-family-mono);font-size:var(--font-size-xs);color:var(--semantic-text-muted);text-align:right;white-space:nowrap}
+</style>
+<section class="band">
+  <div class="wrap two">
+    <div id="haberler">
+      <h2>Haberler</h2>
+      <p class="sub">Topluluktan ve maker dünyasından kısa notlar.</p>
+      <ul class="news" id="news"></ul>
+    </div>
+    <div id="forum">
+      <h2>Forumda şimdi</h2>
+      <p class="sub">En son hareket gören konular.</p>
+      <div class="threads" id="threads"></div>
+      <a class="btn btn-secondary" href="#forum" style="margin-top:var(--space-4);height:var(--size-control);font-size:var(--font-size-sm)">Tüm konular</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-4)}
+.post .cover{height:120px;border-radius:var(--radius-md);margin:calc(var(--space-2) * -1) calc(var(--space-2) * -1) var(--space-2);background:var(--semantic-bg-raised);border:var(--border-width-default) solid var(--semantic-border);overflow:hidden}
+.post .cover svg{width:100%;height:100%;display:block}
+.meta{font-size:var(--font-size-xs);color:var(--semantic-text-muted)}
+</style>
+<section class="band" id="blog">
+  <div class="wrap">
+    <h2>Blogdan</h2>
+    <p class="sub">Uzun anlatımlar, yapım günlükleri ve rehberler.</p>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<style>
+.join{background:var(--semantic-surface);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-lg);padding:clamp(var(--space-6),5vw,var(--space-12));display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-8);align-items:center}
+@media(max-width:760px){.join{grid-template-columns:minmax(0,1fr)}}
+.join h2{margin-bottom:var(--space-2)}
+.form{display:flex;flex-direction:column;gap:var(--space-2)}
+.form label{font-size:var(--font-size-sm);color:var(--semantic-text-muted)}
+.form .r{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.input{flex:1 1 200px;height:var(--size-control-lg);padding:0 var(--space-3);background:var(--component-input-bg);border:var(--border-width-default) solid var(--component-input-border);border-radius:var(--component-input-radius);color:var(--semantic-text);font:inherit;font-size:var(--font-size-base);transition:border-color var(--motion-transition-hover),box-shadow var(--motion-transition-hover)}
+.input:focus{outline:none;border-color:var(--component-input-border-focus);box-shadow:var(--shadow-glow)}
+.input.err{border-color:var(--semantic-danger)}
+.msg{font-size:var(--font-size-xs);min-height:20px}
+.msg.err{color:var(--semantic-danger)}
+.msg.ok{color:var(--semantic-success)}
+</style>
+<section class="band" id="katil">
+  <div class="wrap">
+    <div class="join">
+      <div>
+        <h2>Atölyeye bir sandalye daha</h2>
+        <p class="muted">Haftalık bülten: yeni projeler, forumdaki en iyi cevaplar ve topluluk etkinlikleri. Ayda en fazla dört e-posta.</p>
+      </div>
+      <form class="form" id="form" novalidate>
+        <label for="mail">E-posta adresi</label>
+        <div class="r"><input class="input" id="mail" type="email" placeholder="ad@ornek.com" autocomplete="email"><button class="btn btn-primary" type="submit">Abone ol</button></div>
+        <span class="msg" id="msg" role="status"></span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:var(--border-width-default) solid var(--semantic-border);padding:var(--space-12) 0 var(--space-8)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:var(--space-8)}
+.foot h4{font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);margin-bottom:var(--space-3)}
+.foot a{display:block;color:var(--semantic-text-muted);text-decoration:none;font-size:var(--font-size-sm);padding:2px 0;transition:color var(--motion-transition-hover)}
+.foot a:hover{color:var(--semantic-link)}
+.legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-2);padding-top:var(--space-6);border-top:var(--border-width-default) solid var(--semantic-border);font-size:var(--font-size-xs);color:var(--semantic-text-disabled)}
+@media(max-width:760px){.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="color:var(--semantic-text);font-weight:600;display:flex"><b>ROM</b>Republic of Makers</a><p class="muted" style="font-size:var(--font-size-sm);margin-top:var(--space-3);max-width:320px">Yapanların, söküp yeniden takanların ve “neden olmasın” diyenlerin topluluğu.</p></div>
+    <div><h4>Topluluk</h4><a href="#projeler">Projeler</a><a href="#forum">Forum</a><a href="#blog">Blog</a></div>
+    <div><h4>Kaynaklar</h4><a href="#haberler">Haberler</a><a href="#katil">Bülten</a><a href="#top">Tasarım sistemi</a></div>
+    <div><h4>Bağlantı</h4><a href="https://github.com/efe-clk">GitHub</a><a href="#top">RSS</a></div>
+    <div class="legal"><span>romlab.dev</span><span class="mono">design-system v0.1</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const projects=[
+  {n:"Lismic",d:"Android telefonun mikrofonunu Linux bilgisayarda gerçek bir mikrofon olarak kullanır.",k:"Yazılım",t:["Rust","Android","PipeWire"],s:"Yayında"},
+  {n:"STM32 emülatörü",d:"Sanal portlarla emüle edilen kartı fiziksel olarak bağlıymış gibi gösteren emülatör.",k:"Donanım",t:["Rust","STM32"],s:"Geliştiriliyor"},
+  {n:"Interpres",d:"Belge, metin ve oyunlar için genel amaçlı çeviri aracı.",k:"Yazılım",t:["Tauri","Rust"],s:"Geliştiriliyor"},
+  {n:"spc26",d:"2026 akıllı telefonlarını yan yana karşılaştıran site.",k:"Web",t:["HTML","Coolify"],s:"Yayında"},
+  {n:"markup-aio",d:"CommonMark, GFM, Quarkdown ve Typst desteğini tek eklentide toplayan VS Code uzantısı.",k:"Yazılım",t:["TypeScript","VS Code"],s:"Yayında"},
+  {n:"Ev ağı paneli",d:"VPN, DNS ve proxy ayarlarını tek ekrandan yöneten kapsayıcı arayüz.",k:"Donanım",t:["Docker","Router"],s:"Fikir"}
+];
+const kinds=["Tümü","Yazılım","Donanım","Web"];
+let cur="Tümü";
+const fEl=document.getElementById("filters"),pEl=document.getElementById("projects");
+const badge=s=>s==="Yayında"?`<span class="badge dot">${esc(s)}</span>`:s==="Geliştiriliyor"?`<span class="badge p">${esc(s)}</span>`:`<span class="badge" style="background:var(--semantic-bg-raised);color:var(--semantic-text-muted)">${esc(s)}</span>`;
+function renderF(){fEl.innerHTML=kinds.map(k=>`<button class="chip" aria-pressed="${k===cur}" data-k="${esc(k)}">${esc(k)}</button>`).join("")}
+function renderP(){
+  const list=projects.filter(p=>cur==="Tümü"||p.k===cur);
+  pEl.innerHTML=list.length?list.map((p,i)=>`<a class="card reveal" style="--i:${i}" href="#projeler"><div>${badge(p.s)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="tags">${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></a>`).join(""):`<div class="empty">Bu kategoride henüz proje yok.</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>pEl.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"))));
+}
+fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;renderF();renderP()});
+renderF();renderP();
+
+const news=[
+  ["5 Ara","Forumda donanım kategorisi açıldı","Lehim, PCB tasarımı ve mikrodenetleyici soruları artık kendi bölümünde."],
+  ["2 Ara","Tasarım sistemi v0.1 yayında","Tüm ROM sayfaları tek bir renk, yazı ve hareket diline geçiyor."],
+  ["28 Kas","Proje alt alan adları","Kişisel olmayan topluluk projeleri romlab.dev altında kendi adresini alabiliyor."],
+  ["21 Kas","Haftalık bülten başladı","Her pazar akşamı, haftanın en iyi projeleri ve cevapları."]
+];
+document.getElementById("news").innerHTML=news.map(([d,b,s],i)=>`<li class="reveal" style="--i:${i}"><time>${esc(d)}</time><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("");
+
+const threads=[
+  ["EK","STM32'de DMA ile UART neden veri kaçırıyor?","Donanım · 12 dk önce",14],
+  ["MA","Coolify'da Cloudflare Tunnel ile wildcard alan adı","Sunucu · 1 sa önce",8],
+  ["ZY","Rust ile ilk gömülü proje için hangi kart?","Donanım · 3 sa önce",23],
+  ["DS","Typst ile statik site üretmek mantıklı mı?","Yazılım · 5 sa önce",11],
+  ["BO","PipeWire sanal mikrofon gecikmesi","Yazılım · dün",6]
+];
+document.getElementById("threads").innerHTML=threads.map(([a,t,m,c],i)=>`<a class="thread reveal" style="--i:${i}" href="#forum"><span class="av">${esc(a)}</span><span class="t"><b>${esc(t)}</b><small>${esc(m)}</small></span><span class="cnt">${c}<br>yanıt</span></a>`).join("");
+
+const covers=[
+  `<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><path d="M0 80 H90 L120 50 H300" stroke="var(--color-purple-600)" stroke-width="3" fill="none"/><path d="M0 100 H160 L190 70 H300" stroke="var(--color-orange-500)" stroke-width="3" fill="none"/><circle cx="120" cy="50" r="6" fill="var(--color-purple-400)"/><circle cx="190" cy="70" r="6" fill="var(--color-orange-300)"/></svg>`,
+  `<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect x="110" y="25" width="80" height="70" rx="8" fill="var(--color-black)" stroke="var(--color-gray-700)" stroke-width="2"/>${[35,50,65,80].map(y=>`<path d="M60 ${y} H110 M190 ${y} H240" stroke="var(--color-purple-600)" stroke-width="3"/>`).join("")}<circle cx="128" cy="42" r="4" fill="var(--color-orange-500)"/></svg>`,
+  `<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice">${[0,1,2,3,4,5,6].map(i=>`<rect x="${30+i*36}" y="${100-[30,50,40,70,55,85,65][i]}" width="22" height="${[30,50,40,70,55,85,65][i]}" rx="4" fill="${i===5?"var(--color-orange-500)":"var(--color-purple-600)"}" opacity="${i===5?1:.75}"/>`).join("")}</svg>`
+];
+const posts=[
+  ["Tek renk paletiyle yedi siteyi aynı dile taşımak","Tasarım token'ları, Style Dictionary ve DTCG formatıyla bir görsel dili nasıl tek dosyada topladık.","Tasarım","6 dk"],
+  ["İlk STM32 kartını Rust ile yakmak","Embassy, probe-rs ve bir LED. Sıfırdan yanıp sönen bir ışığa giden en kısa yol.","Gömülü","9 dk"],
+  ["Ev sunucusunda 30 gün: ne kaldı, ne gitti","Coolify, Cloudflare Tunnel ve 10 GB RAM ile kendi bulutunu kurmanın notları.","Sunucu","7 dk"]
+];
+document.getElementById("posts").innerHTML=posts.map(([t,d,k,m],i)=>`<a class="card post reveal" style="--i:${i}" href="#blog"><div class="cover">${covers[i]}</div><span class="meta">${esc(k)} · ${esc(m)} okuma</span><h3 style="margin-top:0">${esc(t)}</h3><p>${esc(d)}</p></a>`).join("");
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".reveal:not(.in)").forEach(e=>io.observe(e));
+
+const form=document.getElementById("form"),mail=document.getElementById("mail"),msg=document.getElementById("msg");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=mail.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){mail.classList.add("err");msg.className="msg err";msg.textContent="⚠ Geçerli bir e-posta adresi girilmeli.";return}
+  mail.classList.remove("err");msg.className="msg ok";msg.textContent="✓ Bu bir örnek sayfa; gerçek bir kayıt yapılmadı.";
+});
+mail.addEventListener("input",()=>{mail.classList.remove("err");msg.textContent=""});
+}
+</script>
+</body>
+</html>
