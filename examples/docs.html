@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apeiron belgeleri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../build/tokens.css">
+<link rel="stylesheet" href="base.css">
+<style>
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr) 200px;gap:var(--space-12);max-width:1280px;margin:0 auto;padding:0 var(--space-8)}
+@media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:0 var(--space-4)}.side{position:static!important;height:auto!important;border:0!important;padding:var(--space-4) 0 0!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap" style="max-width:1280px">
+  <a class="logo" href="#top"><b>Ap</b>Apeiron <span class="badge n" style="margin-left:var(--space-2)">v0.4</span></a>
+  <nav class="links"><a href="#top" aria-current="page">Belgeler</a><a href="#cli">CLI</a><a href="https://github.com/efe-clk/apeiron">GitHub</a></nav>
+</div></header>
+
+<div class="layout" id="top">
+<style>
+.side{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;padding:var(--space-6) var(--space-4) var(--space-6) 0;border-right:var(--border-width-default) solid var(--semantic-border)}
+.side .input{width:100%;margin-bottom:var(--space-6)}
+.side h4{font-size:var(--font-size-xs);color:var(--semantic-text-muted);font-weight:var(--font-weight-medium);margin:var(--space-4) 0 var(--space-2)}
+.side a{display:block;padding:6px var(--space-3);border-radius:var(--radius-md);color:var(--semantic-text-muted);text-decoration:none;font-size:var(--font-size-sm);transition:background var(--motion-transition-hover),color var(--motion-transition-hover)}
+.side a:hover{background:var(--semantic-surface-hover);color:var(--semantic-text)}
+.side a.on{background:var(--semantic-accent-tint);color:var(--semantic-link)}
+.mtog{display:none;width:100%;margin-bottom:var(--space-3)}
+@media(max-width:760px){.mtog{display:flex}.side:not(.open) #sidenav,.side:not(.open) #q{display:none}}
+.side .none{font-size:var(--font-size-sm);color:var(--semantic-text-disabled);padding:var(--space-3)}
+</style>
+<aside class="side" aria-label="Belge menüsü">
+  <button class="btn btn-secondary mtog" id="mt" type="button" aria-expanded="false" aria-controls="sidenav">Menü</button>
+  <input class="input" id="q" type="search" placeholder="Belgelerde ara" aria-label="Belgelerde ara">
+  <nav id="sidenav"></nav>
+</aside>
+
+<style>
+.doc{padding:var(--space-12) 0 var(--space-16);max-width:var(--size-content-max)}
+.crumb{font-size:var(--font-size-sm);color:var(--semantic-text-muted);margin-bottom:var(--space-4)}
+.doc h1{font-size:clamp(32px,4vw,var(--font-size-5xl));line-height:1.1;margin-bottom:var(--space-4)}
+.doc .lead{font-size:var(--font-size-lg);color:var(--semantic-text-muted);margin-bottom:var(--space-8)}
+.doc h2{font-size:var(--font-size-2xl);margin:var(--space-12) 0 var(--space-4);padding-top:var(--space-2)}
+.doc h3{font-size:var(--font-size-lg);margin:var(--space-8) 0 var(--space-3)}
+.doc p,.doc ul{margin-bottom:var(--space-4)}
+.doc ul{padding-left:var(--space-6)}
+.doc li{margin-bottom:var(--space-1)}
+.code{position:relative;margin-bottom:var(--space-6)}
+.code .cp{position:absolute;top:var(--space-2);right:var(--space-2)}
+.code .lbl{display:block;font-family:var(--font-family-mono);font-size:var(--font-size-xs);color:var(--semantic-text-disabled);margin-bottom:var(--space-2)}
+.c{color:var(--semantic-text-disabled)}.k{color:var(--semantic-link)}.s{color:var(--semantic-accent-2-text)}
+.note{display:flex;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md);background:var(--semantic-accent-tint);border:var(--border-width-default) solid color-mix(in srgb,var(--semantic-accent) 40%,transparent);margin-bottom:var(--space-6);font-size:var(--font-size-sm)}
+.note.w{background:var(--semantic-accent-2-tint);border-color:color-mix(in srgb,var(--semantic-accent-2) 40%,transparent)}
+.note b{flex:none;color:var(--semantic-link)}.note.w b{color:var(--semantic-accent-2-text)}
+table{width:100%;border-collapse:collapse;font-size:var(--font-size-sm);margin-bottom:var(--space-6)}
+th,td{text-align:left;padding:var(--space-3);border-bottom:var(--border-width-default) solid var(--semantic-border);vertical-align:top}
+th{color:var(--semantic-text-muted);font-weight:var(--font-weight-medium)}
+td:first-child{white-space:nowrap}
+.tscroll{overflow-x:auto}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-12)}
+.pn a{padding:var(--space-4)}
+.pn small{display:block;color:var(--semantic-text-muted);font-size:var(--font-size-xs)}
+.pn a:last-child{text-align:right}
+</style>
+<main class="doc">
+  <div class="crumb">Başlangıç / Hızlı başlangıç</div>
+  <h1>Hızlı başlangıç</h1>
+  <p class="lead">Apeiron'u kur, ilk deposunu oluştur ve ilk anlık görüntüyü beş dakikada al.</p>
+  <div class="note w"><b>Örnek</b><span>Bu sayfadaki komutlar, sürüm numarası ve çıktılar tasarım sistemini göstermek için yazılmış örnek içeriktir.</span></div>
+
+  <h2 id="kurulum">Kurulum</h2>
+  <p>Apeiron tek bir ikili dosyadır. Homebrew ya da Cargo ile kurulabilir.</p>
+  <div class="code"><span class="lbl">kabuk</span><pre><code><span class="c"># Homebrew</span>
+brew install efe-clk/apeiron/apeiron
+
+<span class="c"># ya da Cargo</span>
+cargo install apeiron</code></pre><button class="btn btn-secondary btn-sm cp" type="button">Kopyala</button></div>
+  <p>Kurulumu doğrulamak için <code>apeiron --version</code> çalıştırılır.</p>
+
+  <h2 id="ilk-depo">İlk depo</h2>
+  <p>Bir klasörü Apeiron deposuna çevirmek, Git'teki <code>init</code> ile aynı mantıkta çalışır.</p>
+  <div class="code"><span class="lbl">kabuk</span><pre><code>cd ~/projeler/notlar
+apeiron init
+apeiron snap -m <span class="s">"ilk anlık görüntü"</span></code></pre><button class="btn btn-secondary btn-sm cp" type="button">Kopyala</button></div>
+  <div class="note"><b>Not</b><span>Mevcut bir Git deposunda <code>apeiron init --git</code> kullanılırsa geçmiş korunur ve iki sistem yan yana çalışır.</span></div>
+
+  <h2 id="yapilandirma">Yapılandırma</h2>
+  <p>Ayarlar deponun kökündeki <code>apeiron.toml</code> dosyasında tutulur.</p>
+  <div class="code"><span class="lbl">apeiron.toml</span><pre><code><span class="k">[archive]</span>
+compression = <span class="s">"zstd"</span>
+keep = <span class="s">"30d"</span>
+
+<span class="k">[sync]</span>
+remote = <span class="s">"ssh://vds/srv/apeiron/notlar"</span>
+interval = <span class="s">"15m"</span></code></pre><button class="btn btn-secondary btn-sm cp" type="button">Kopyala</button></div>
+
+  <h2 id="cli">Temel komutlar</h2>
+  <div class="tscroll"><table>
+    <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+    <tbody>
+      <tr><td><code>init</code></td><td>Bulunulan klasörde yeni depo oluşturur.</td></tr>
+      <tr><td><code>snap</code></td><td>Değişikliklerin anlık görüntüsünü alır.</td></tr>
+      <tr><td><code>log</code></td><td>Anlık görüntü geçmişini listeler.</td></tr>
+      <tr><td><code>restore &lt;id&gt;</code></td><td>Bir dosyayı ya da tüm depoyu eski haline döndürür.</td></tr>
+      <tr><td><code>sync</code></td><td>Uzak depoyla iki yönlü senkronizasyon yapar.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="sonraki">Sonraki adımlar</h2>
+  <ul><li>Yedekleme politikaları için <a href="#top">Arşiv ve saklama</a></li><li>Kendi sunucuna senkron için <a href="#top">Uzak depolar</a></li></ul>
+
+  <div class="pn"><a class="card" href="#top"><small>Önceki</small>Giriş</a><a class="card" href="#top"><small>Sonraki</small>Kavramlar</a></div>
+</main>
+
+<style>
+.toc{position:sticky;top:64px;align-self:start;padding:var(--space-12) 0;font-size:var(--font-size-sm)}
+.toc b{display:block;font-size:var(--font-size-xs);color:var(--semantic-text-muted);font-weight:var(--font-weight-medium);margin-bottom:var(--space-3)}
+.toc a{display:block;padding:4px 0 4px var(--space-3);color:var(--semantic-text-muted);text-decoration:none;border-left:2px solid var(--semantic-border);transition:color var(--motion-transition-hover),border-color var(--motion-transition-hover)}
+.toc a.on{color:var(--semantic-link);border-left-color:var(--semantic-accent)}
+</style>
+<nav class="toc" aria-label="Bu sayfada"><b>Bu sayfada</b><a href="#kurulum">Kurulum</a><a href="#ilk-depo">İlk depo</a><a href="#yapilandirma">Yapılandırma</a><a href="#cli">Temel komutlar</a><a href="#sonraki">Sonraki adımlar</a></nav>
+</div>
+
+<footer class="foot"><div class="wrap" style="max-width:1280px"><span>Apeiron · Rust ile yazıldı</span><span><a href="https://github.com/efe-clk/apeiron">Bu sayfayı düzenle</a></span></div></footer>
+
+<script>
+{
+const nav=[["Başlangıç",["Giriş","Hızlı başlangıç","Kavramlar"]],["Rehberler",["Arşiv ve saklama","Uzak depolar","Git ile birlikte","Coolify'a kurulum"]],["Başvuru",["CLI komutları","apeiron.toml","Ortam değişkenleri","Hata kodları"]]];
+const sn=document.getElementById("sidenav"),q=document.getElementById("q");
+function render(f=""){const t=f.toLocaleLowerCase("tr");const html=nav.map(([h,items])=>{const m=items.filter(i=>i.toLocaleLowerCase("tr").includes(t));return m.length?`<h4>${h}</h4>`+m.map(i=>`<a href="#top" class="${i==="Hızlı başlangıç"?"on":""}">${i}</a>`).join(""):""}).join("");sn.innerHTML=html||`<p class="none">“${f.replace(/[&<>"']/g,"")}” için sonuç yok.</p>`}
+const mt=document.getElementById("mt");mt.addEventListener("click",()=>{const o=document.querySelector(".side").classList.toggle("open");mt.setAttribute("aria-expanded",o);mt.textContent=o?"Menüyü kapat":"Menü"});
+render();q.addEventListener("input",()=>render(q.value.trim()));
+document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>{const t=b.parentElement.querySelector("code").innerText;try{await navigator.clipboard.writeText(t);b.textContent="Kopyalandı"}catch{b.textContent="Kopyalanamadı"}setTimeout(()=>b.textContent="Kopyala",1500)}));
+const links=[...document.querySelectorAll(".toc a")];
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-20% 0px -70% 0px"});
+document.querySelectorAll(".doc h2[id]").forEach(h=>ob.observe(h));
+}
+</script>
+</body>
+</html>

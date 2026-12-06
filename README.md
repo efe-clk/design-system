@@ -8,6 +8,7 @@ Tüm projelerde kullanılan kişisel görsel dil.
 | `DESIGN.md` | İlkeler ve bileşen kuralları |
 | `build/tokens.css` | `tokens.json` dosyasından üretilen CSS değişkenleri (elle düzenlenmez) |
 | `preview.html` | Bütün bileşenlerin canlı önizlemesi |
+| `examples/` | Tasarım sistemiyle yapılmış örnek siteler (`index.html` hepsini listeler) |
 
 ## Kullanım
 

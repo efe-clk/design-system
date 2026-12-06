@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yedi site, tek görsel dil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../build/tokens.css">
+<link rel="stylesheet" href="base.css">
+<style>
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:var(--semantic-accent);transform-origin:0 50%;transform:scaleX(0)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><b>EÇ</b>blog</a>
+  <nav class="links"><a href="#top" aria-current="page">Yazılar</a><a href="#top">Notlar</a><a href="#top">Hakkında</a></nav>
+  <a class="btn btn-secondary" href="#abone">RSS</a>
+</div></header>
+
+<style>
+.ahead{padding:var(--space-16) 0 var(--space-8);max-width:var(--size-content-max);margin:0 auto}
+.ahead .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);font-size:var(--font-size-sm);color:var(--semantic-text-muted);margin-bottom:var(--space-6)}
+.ahead h1{font-size:clamp(36px,5.5vw,56px);line-height:1.05;margin-bottom:var(--space-6)}
+.ahead .lead{font-size:var(--font-size-xl);color:var(--semantic-text-muted);line-height:var(--font-line-height-normal)}
+.hero-fig{max-width:960px;margin:0 auto var(--space-12);padding:0 var(--space-4)}
+.hero-fig svg{width:100%;height:auto;border-radius:var(--radius-lg);border:var(--border-width-default) solid var(--semantic-border);background:var(--semantic-surface)}
+.hero-fig .row{animation:slide var(--motion-duration-page) var(--motion-easing-spring) both}
+@keyframes slide{from{opacity:0;transform:translateX(-20px)}}
+</style>
+<article id="top">
+<header class="ahead wrap">
+  <div class="meta"><span class="badge p">Tasarım</span><time datetime="2026-12-06">6 Aralık 2026</time><span>·</span><span id="rt">7 dk okuma</span></div>
+  <h1>Yedi siteyi tek bir görsel dile taşımak</h1>
+  <p class="lead">Her projede renkleri yeniden seçmekten sıkıldım. Bir dosya, bir kural, her yerde aynı his. Bu yazı o dosyanın nasıl ortaya çıktığını anlatıyor.</p>
+</header>
+<figure class="hero-fig" aria-label="Ham renklerden bileşenlere uzanan dört katman">
+  <svg viewBox="0 0 960 360">
+    <g font-family="Inter,sans-serif">
+      <g class="row" style="animation-delay:.05s"><text x="40" y="70" fill="var(--color-gray-400)" font-size="14">1 · Token</text>
+        <g transform="translate(200 44)"><rect width="40" height="40" rx="8" fill="var(--color-black)" stroke="var(--color-gray-700)"/><rect x="52" width="40" height="40" rx="8" fill="var(--color-gray-900)"/><rect x="104" width="40" height="40" rx="8" fill="var(--color-gray-700)"/><rect x="156" width="40" height="40" rx="8" fill="var(--color-gray-100)"/><rect x="208" width="40" height="40" rx="8" fill="var(--color-purple-600)"/><rect x="260" width="40" height="40" rx="8" fill="var(--color-purple-400)"/><rect x="312" width="40" height="40" rx="8" fill="var(--color-orange-500)"/><rect x="364" width="40" height="40" rx="8" fill="var(--color-orange-300)"/></g></g>
+      <g class="row" style="animation-delay:.15s"><text x="40" y="150" fill="var(--color-gray-400)" font-size="14">2 · Anlam</text>
+        <g transform="translate(200 128)" font-family="JetBrains Mono,monospace" font-size="13"><rect width="120" height="36" rx="18" fill="var(--color-gray-850)"/><text x="60" y="23" text-anchor="middle" fill="var(--color-gray-100)">surface</text><rect x="132" width="120" height="36" rx="18" fill="var(--color-purple-950)"/><text x="192" y="23" text-anchor="middle" fill="var(--color-purple-400)">accent</text><rect x="264" width="120" height="36" rx="18" fill="var(--color-orange-950)"/><text x="324" y="23" text-anchor="middle" fill="var(--color-orange-300)">accent-2</text><rect x="396" width="120" height="36" rx="18" fill="var(--color-gray-850)"/><text x="456" y="23" text-anchor="middle" fill="var(--color-gray-400)">text-muted</text></g></g>
+      <g class="row" style="animation-delay:.25s"><text x="40" y="232" fill="var(--color-gray-400)" font-size="14">3 · Bileşen</text>
+        <g transform="translate(200 210)"><rect width="128" height="36" rx="8" fill="var(--color-purple-600)"/><text x="64" y="23" text-anchor="middle" fill="#fff" font-size="14" font-weight="500">Kaydet</text><rect x="140" width="96" height="36" rx="8" fill="none" stroke="var(--color-gray-700)"/><text x="188" y="23" text-anchor="middle" fill="var(--color-gray-100)" font-size="14">İptal</text><rect x="252" y="6" width="84" height="24" rx="12" fill="var(--color-orange-950)"/><text x="294" y="22" text-anchor="middle" fill="var(--color-orange-300)" font-size="12">Yayında</text><rect x="352" width="200" height="36" rx="8" fill="var(--color-gray-950)" stroke="var(--color-purple-400)"/><text x="366" y="23" fill="var(--color-gray-500)" font-size="13">ad@ornek.com</text></g></g>
+      <g class="row" style="animation-delay:.35s"><text x="40" y="312" fill="var(--color-gray-400)" font-size="14">4 · İlke</text>
+        <text x="200" y="312" fill="var(--color-gray-100)" font-size="16">Mor tıklanır. Turuncu dikkat çeker. Ekranda tek ana buton.</text></g>
+    </g>
+  </svg>
+</figure>
+
+<style>
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--size-content-max)) minmax(0,1fr);gap:var(--space-8);padding:0 var(--space-4)}
+.body>.prose{grid-column:2}
+.ttoc{grid-column:3;position:sticky;top:96px;align-self:start;font-size:var(--font-size-sm);max-width:220px}
+.ttoc b{display:block;font-size:var(--font-size-xs);color:var(--semantic-text-muted);font-weight:var(--font-weight-medium);margin-bottom:var(--space-3)}
+.ttoc a{display:block;padding:4px 0 4px var(--space-3);color:var(--semantic-text-muted);text-decoration:none;border-left:2px solid var(--semantic-border);transition:color var(--motion-transition-hover),border-color var(--motion-transition-hover)}
+.ttoc a.on{color:var(--semantic-link);border-left-color:var(--semantic-accent)}
+@media(max-width:1180px){.body{grid-template-columns:minmax(0,1fr)}.body>.prose{grid-column:1;max-width:var(--size-content-max);margin:0 auto;width:100%}.ttoc{display:none}}
+.prose{font-size:17px;line-height:1.75}
+.prose p{margin-bottom:var(--space-6)}
+.prose h2{font-size:var(--font-size-2xl);margin:var(--space-12) 0 var(--space-4)}
+.prose blockquote{margin:var(--space-8) 0;padding:var(--space-2) 0 var(--space-2) var(--space-6);border-left:3px solid var(--semantic-accent-2);font-size:var(--font-size-xl);line-height:var(--font-line-height-normal);color:var(--semantic-text)}
+.prose pre{margin-bottom:var(--space-6)}
+.prose ol,.prose ul{padding-left:var(--space-6);margin-bottom:var(--space-6)}
+.prose li{margin-bottom:var(--space-2)}
+.c{color:var(--semantic-text-disabled)}.k{color:var(--semantic-link)}.s{color:var(--semantic-accent-2-text)}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2);margin-bottom:var(--space-2)}
+.swatches div{aspect-ratio:3/2;border-radius:var(--radius-md);border:var(--border-width-default) solid var(--semantic-border);display:flex;align-items:flex-end;padding:var(--space-2);font-family:var(--font-family-mono);font-size:11px}
+figcaption{font-size:var(--font-size-sm);color:var(--semantic-text-muted);margin-bottom:var(--space-8)}
+</style>
+<div class="body">
+<div class="prose">
+  <h2 id="sorun">Sorun: her proje başka bir renk</h2>
+  <p>Bir yıl içinde yedi site, iki masaüstü uygulaması ve bir VS Code eklentisi yaptım. Her birinde mavi biraz farklı, köşeler biraz farklı, butonlar biraz farklıydı. Hiçbiri yanlış değildi ama hiçbiri benim gibi de görünmüyordu.</p>
+  <p>Asıl sorun zaman kaybıydı. Her yeni projede ilk yarım saat “hangi gri” sorusuna gidiyordu.</p>
+
+  <h2 id="standart">Standart var mı?</h2>
+  <p>Var: W3C Design Tokens Community Group'un formatı. Ekim 2025'te ilk kararlı sürümüne ulaştı. Renkleri, boşlukları ve animasyon sürelerini tek bir JSON dosyasında, araçların anlayacağı şekilde tanımlıyor.</p>
+  <pre><code><span class="k">"semantic"</span>: {
+  <span class="k">"accent"</span>:   { <span class="k">"$value"</span>: <span class="s">"{color.purple.600}"</span> },
+  <span class="k">"surface"</span>:  { <span class="k">"$value"</span>: <span class="s">"{color.gray.900}"</span> }
+}</code></pre>
+  <p>Kodda ham renk yazılmıyor. Bir buton <code>#7C3AED</code> değil, <code>accent</code> kullanıyor. Yarın mor yerine yeşil istersem tek satır değişiyor.</p>
+
+  <h2 id="secimler">Seçimler</h2>
+  <div class="swatches">
+    <div style="background:var(--color-black);color:var(--color-gray-400)">#0A0A0A</div>
+    <div style="background:var(--color-gray-900);color:var(--color-gray-400)">#18181B</div>
+    <div style="background:var(--color-purple-600);color:#fff">#7C3AED</div>
+    <div style="background:var(--color-orange-500);color:var(--color-black)">#F97316</div>
+  </div>
+  <figcaption>Dört renk: siyah zemin, koyu gri yüzey, mor vurgu, turuncu dikkat.</figcaption>
+  <p>Font tek: Inter. Kod için JetBrains Mono. Sadece koyu tema, çünkü açık temayı hiç kullanmıyorum ve iki temayı korumak iki kat iş.</p>
+  <blockquote>Mor tıklanabilir olan şeydir. Turuncu asla buton olmaz.</blockquote>
+  <p>Bu tek kural, renk kararlarının çoğunu kendiliğinden veriyor. Bir öğenin rengini düşünmek yerine ne iş yaptığına bakmak yetiyor.</p>
+
+  <h2 id="hareket">Hareket</h2>
+  <p>Animasyonu zengin tuttum ama kurallara bağladım:</p>
+  <ol>
+    <li>Sadece <code>transform</code> ve <code>opacity</code> canlanır.</li>
+    <li>Çıkış her zaman girişten hızlıdır.</li>
+    <li>“Hareketi azalt” açıksa her şey durur.</li>
+  </ol>
+  <p>Yaylanma eğrisi (<code>cubic-bezier(0.34, 1.56, 0.64, 1)</code>) menülere ve modallara hafif bir canlılık veriyor. Sayfayı yavaşlatmadan.</p>
+
+  <h2 id="sonuc">Sonuç</h2>
+  <p>Artık yeni bir projeye başlarken tek bir satır ekliyorum: tokens.css. Gerisi kendiliğinden geliyor. İlk denemesi canlıdaki telefon karşılaştırma sitesi oldu ve geçiş bir öğleden sonra sürdü.</p>
+  <p class="sample">Bu yazı tasarım sistemini göstermek için yazılmış örnek bir içeriktir.</p>
+</div>
+<nav class="ttoc" aria-label="İçindekiler"><b>İçindekiler</b><a href="#sorun">Sorun</a><a href="#standart">Standart var mı?</a><a href="#secimler">Seçimler</a><a href="#hareket">Hareket</a><a href="#sonuc">Sonuç</a></nav>
+</div>
+</article>
+
+<style>
+.author{max-width:var(--size-content-max);margin:var(--space-12) auto 0;display:flex;gap:var(--space-4);align-items:center}
+.author .av{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--semantic-accent-tint);color:var(--semantic-link);font-weight:var(--font-weight-semibold)}
+.author p{font-size:var(--font-size-sm);color:var(--semantic-text-muted)}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-4)}
+.rel .card h3{font-size:var(--font-size-lg);margin:var(--space-2) 0}
+.rel .card p{font-size:var(--font-size-sm);color:var(--semantic-text-muted)}
+.sub-box{display:flex;gap:var(--space-2);flex-wrap:wrap;max-width:480px}
+.sub-box .input{flex:1 1 220px}
+</style>
+<div class="wrap"><div class="card author"><span class="av">EÇ</span><div><b style="font-weight:500">Efe Çelik</b><p>Maker. Rust, gömülü sistemler ve kendi sunucuları.</p></div></div></div>
+
+<section class="band" style="margin-top:var(--space-16)"><div class="wrap">
+  <h2>Diğer yazılar</h2>
+  <p class="sub">Aynı atölyeden.</p>
+  <div class="rel">
+    <a class="card reveal" style="--i:0" href="#top"><span class="badge n">Gömülü · 9 dk</span><h3>İlk STM32 kartını Rust ile yakmak</h3><p>Embassy, probe-rs ve yanıp sönen bir LED.</p></a>
+    <a class="card reveal" style="--i:1" href="#top"><span class="badge n">Sunucu · 7 dk</span><h3>Ev sunucusunda 30 gün</h3><p>Coolify ve Cloudflare Tunnel ile kendi bulutum.</p></a>
+    <a class="card reveal" style="--i:2" href="#top"><span class="badge n">Yazılım · 5 dk</span><h3>Telefon mikrofonunu Linux'a bağlamak</h3><p>Lismic'in ortaya çıkış hikayesi.</p></a>
+  </div>
+</div></section>
+
+<section class="band" id="abone"><div class="wrap">
+  <h2>Yeni yazılar e-postana gelsin</h2>
+  <p class="sub">Ayda bir ya da iki yazı. Fazlası yok.</p>
+  <form class="sub-box" id="sf" novalidate><input class="input" id="se" type="email" placeholder="ad@ornek.com" aria-label="E-posta adresi"><button class="btn btn-primary" type="submit">Abone ol</button></form>
+  <p class="msg" id="sm" role="status" style="margin-top:var(--space-2)"></p>
+</div></section>
+
+<footer class="foot"><div class="wrap"><span>blog.efecelik.net</span><span><a href="#top">Başa dön</a></span></div></footer>
+
+<script>
+{
+const pr=document.getElementById("prog"),art=document.querySelector("article");
+const up=()=>{const r=art.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));pr.style.transform=`scaleX(${p})`};
+addEventListener("scroll",up,{passive:true});up();
+const words=document.querySelector(".prose").textContent.trim().split(/\s+/).length;document.getElementById("rt").textContent=Math.max(1,Math.round(words/200))+" dk okuma";
+const links=[...document.querySelectorAll(".ttoc a")];
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-20% 0px -70% 0px"});
+document.querySelectorAll(".prose h2[id]").forEach(h=>ob.observe(h));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+const f=document.getElementById("sf"),se=document.getElementById("se"),sm=document.getElementById("sm");
+f.addEventListener("submit",e=>{e.preventDefault();const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(se.value.trim());se.classList.toggle("err",!ok);sm.className="msg "+(ok?"ok":"err");sm.textContent=ok?"✓ Örnek sayfa: abonelik oluşturulmadı.":"⚠ Geçerli bir e-posta gerekli."});
+se.addEventListener("input",()=>{se.classList.remove("err");sm.textContent=""});
+}
+</script>
+</body>
+</html>

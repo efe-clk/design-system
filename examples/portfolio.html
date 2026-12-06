@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efe Çelik · Maker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../build/tokens.css">
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><b>EÇ</b>efe çelik</a>
+  <nav class="links"><a href="#isler">İşler</a><a href="#simdi">Şu an</a><a href="#yigin">Yığın</a><a href="#iletisim">İletişim</a></nav>
+  <a class="btn btn-secondary" href="#iletisim">Yaz</a>
+</div></header>
+
+<style>
+.hero{padding:var(--space-16) 0 var(--space-12)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:var(--space-4) 0}
+.hero h1 span{color:var(--semantic-link)}
+.hero p{font-size:var(--font-size-lg);color:var(--semantic-text-muted);max-width:480px;margin-bottom:var(--space-8)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.stack{aspect-ratio:1/1;max-width:460px;width:100%;justify-self:end}
+.lay{animation:float 6s var(--motion-easing-standard) infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{justify-self:start;max-width:360px;order:-1}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="badge dot">Yeni projelere açık</span>
+    <h1>Donanımdan yazılıma, <span>fikirden çalışan şeye.</span></h1>
+    <p>Rust, gömülü sistemler ve kendi sunucularım. Bir fikri bitmiş bir araca dönüştürmeyi seviyorum.</p>
+    <div class="row"><a class="btn btn-primary btn-lg" href="#isler">İşlere bak</a><a class="btn btn-secondary btn-lg" href="https://github.com/efe-clk">GitHub</a></div>
+  </div>
+  <svg class="stack" viewBox="0 0 400 400" aria-hidden="true">
+    <g class="lay" style="animation-delay:0s">
+      <path d="M200 270 L340 200 L200 130 L60 200Z" fill="var(--color-gray-900)" stroke="var(--color-gray-700)" stroke-width="2"/>
+      <path d="M60 200 V220 L200 290 V270Z" fill="var(--color-gray-950)"/><path d="M340 200 V220 L200 290 V270Z" fill="var(--color-black)"/>
+      <text x="200" y="207" text-anchor="middle" fill="var(--color-gray-500)" font-family="JetBrains Mono,monospace" font-size="13" transform="rotate(0)">donanım</text>
+    </g>
+    <g class="lay" style="animation-delay:-2s">
+      <path d="M200 200 L340 130 L200 60 L60 130Z" fill="var(--color-purple-950)" stroke="var(--color-purple-600)" stroke-width="2"/>
+      <path d="M60 130 V150 L200 220 V200Z" fill="var(--color-purple-700)" opacity=".6"/><path d="M340 130 V150 L200 220 V200Z" fill="var(--color-purple-700)" opacity=".35"/>
+      <text x="200" y="137" text-anchor="middle" fill="var(--color-purple-400)" font-family="JetBrains Mono,monospace" font-size="13">rust · sistem</text>
+    </g>
+    <g class="lay" style="animation-delay:-4s">
+      <path d="M200 130 L300 80 L200 30 L100 80Z" fill="var(--color-orange-950)" stroke="var(--color-orange-500)" stroke-width="2"/>
+      <path d="M100 80 V96 L200 146 V130Z" fill="var(--color-orange-600)" opacity=".55"/><path d="M300 80 V96 L200 146 V130Z" fill="var(--color-orange-600)" opacity=".3"/>
+      <text x="200" y="86" text-anchor="middle" fill="var(--color-orange-300)" font-family="JetBrains Mono,monospace" font-size="13">arayüz</text>
+    </g>
+    <g fill="var(--color-gray-700)"><circle cx="90" cy="320" r="3"/><circle cx="310" cy="320" r="3"/><circle cx="200" cy="350" r="3"/></g>
+  </svg>
+</div></section>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--space-4)}
+.work .card{display:flex;flex-direction:column;gap:var(--space-3)}
+.work h3{font-size:var(--font-size-xl)}
+.work p{color:var(--semantic-text-muted);font-size:var(--font-size-sm);line-height:var(--font-line-height-normal);flex:1}
+.work .top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2)}
+.work .yr{font-family:var(--font-family-mono);font-size:var(--font-size-xs);color:var(--semantic-text-disabled)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.work .card.big{grid-column:span 2}
+@media(max-width:720px){.work .card.big{grid-column:auto}}
+</style>
+<section class="band" id="isler"><div class="wrap">
+  <h2>Seçilmiş işler</h2>
+  <p class="sub">Bitmiş, yayında olan ya da her gün kullandığım projeler.</p>
+  <div class="work" id="work"></div>
+  <p class="sample" style="margin-top:var(--space-4)">Proje açıklamaları ve yıllar örnek içeriktir.</p>
+</div></section>
+
+<style>
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12)}
+@media(max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;padding:0}
+.list li{display:flex;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:var(--border-width-default) solid var(--semantic-border)}
+.list li b{font-weight:var(--font-weight-medium)}
+.list li span:first-child{font-family:var(--font-family-mono);font-size:var(--font-size-xs);color:var(--semantic-accent-2-text);width:84px;flex:none;padding-top:3px}
+.meter{display:grid;gap:var(--space-4)}
+.meter div{display:grid;gap:6px}
+.meter .l{display:flex;justify-content:space-between;font-size:var(--font-size-sm)}
+.meter .t{height:6px;border-radius:3px;background:var(--semantic-surface);overflow:hidden}
+.meter .t i{display:block;height:100%;background:var(--semantic-accent);border-radius:3px;transform-origin:left;transform:scaleX(0);transition:transform var(--motion-duration-page) var(--motion-easing-spring)}
+.meter.in .t i{transform:scaleX(var(--v))}
+</style>
+<section class="band" id="simdi"><div class="wrap now">
+  <div>
+    <h2>Şu an</h2>
+    <p class="sub">Bu ay masamda olanlar.</p>
+    <ul class="list">
+      <li><span>Tasarım</span><div><b>Kişisel görsel dil</b><br><span class="muted" style="font-size:var(--font-size-sm)">Tüm sitelerim için tek token dosyası.</span></div></li>
+      <li><span>Web</span><div><b>romlab.dev</b><br><span class="muted" style="font-size:var(--font-size-sm)">Topluluk sitesi, forum ve blog.</span></div></li>
+      <li><span>Gömülü</span><div><b>STM32 emülatörü</b><br><span class="muted" style="font-size:var(--font-size-sm)">Sanal portlarla fiziksel kart hissi.</span></div></li>
+    </ul>
+  </div>
+  <div id="yigin">
+    <h2>Yığın</h2>
+    <p class="sub">En çok kullandığım araçlar.</p>
+    <div class="meter" id="meter"></div>
+  </div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:start}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact form{display:grid;gap:var(--space-4)}
+</style>
+<section class="band" id="iletisim"><div class="wrap contact">
+  <div><h2>Bir fikrin mi var?</h2><p class="muted">Garip, zor ya da daha önce kimsenin denemediği bir şeyse daha iyi. Kısa yaz, net olsun.</p></div>
+  <form class="card" id="cf" novalidate>
+    <div class="field"><label for="n">Ad</label><input class="input" id="n" placeholder="Ada Lovelace"></div>
+    <div class="field"><label for="m">E-posta</label><input class="input" id="m" type="email" placeholder="ada@ornek.com"></div>
+    <div class="field"><label for="t">Fikir</label><textarea class="input" id="t" placeholder="Telefonumun mikrofonunu bilgisayarda kullanmak istiyorum..."></textarea></div>
+    <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap"><button class="btn btn-primary" type="submit">Gönder</button><span class="msg" id="cm" role="status"></span></div>
+  </form>
+</div></section>
+
+<footer class="foot"><div class="wrap"><span>efecelik.net</span><span><a href="https://github.com/efe-clk">GitHub</a> · <a href="#top">Başa dön</a></span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const work=[
+ ["Apeiron","Sürümleme, arşiv, yedek ve senkronu tek çekirdekte toplayan veri yönetim motoru. Git ile uyumlu.",["Rust","Git"],"2026","Tamamlandı",1],
+ ["Lismic","Android telefonun mikrofonu Linux'ta gerçek bir giriş aygıtı olarak.",["Rust","Android"],"2026","Yayında"],
+ ["OSIRIS","Kendi sunucunda çalışan açık kaynak OSINT platformu.",["Self-host","OSINT"],"2026","Yayında"],
+ ["Interpres","Belge, metin ve oyun çevirisi için tek araç.",["Tauri","Rust"],"2026","Geliştiriliyor"],
+ ["spc26","2026 telefonlarını 3D stüdyoda karşılaştıran site.",["Three.js","Coolify"],"2026","Yayında"],
+ ["markup-aio","CommonMark, GFM, Quarkdown ve Typst tek VS Code eklentisinde.",["TypeScript"],"2026","Geliştiriliyor"]
+];
+const bd=s=>s==="Geliştiriliyor"?`<span class="badge p">${s}</span>`:s==="Tamamlandı"?`<span class="badge n">${s}</span>`:`<span class="badge dot">${s}</span>`;
+document.getElementById("work").innerHTML=work.map(([n,d,t,y,s,big],i)=>`<a class="card reveal ${big?"big":""}" style="--i:${i}" href="#isler"><div class="top">${bd(s)}<span class="yr">${y}</span></div><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="tags">${t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></a>`).join("");
+const st=[["Rust",.92],["Linux",.88],["Coolify / Docker",.8],["Typst",.7],["STM32",.55]];
+const me=document.getElementById("meter");
+me.innerHTML=st.map(([n,v])=>`<div><span class="l"><span>${n}</span><span class="mono muted">${Math.round(v*100)}</span></span><span class="t"><i style="--v:${v}"></i></span></div>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal,#meter").forEach(e=>io.observe(e));
+const f=document.getElementById("cf"),cm=document.getElementById("cm");
+f.addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("m");const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());m.classList.toggle("err",!ok);cm.className="msg "+(ok?"ok":"err");cm.textContent=ok?"✓ Örnek sayfa: mesaj gönderilmedi.":"⚠ Geçerli bir e-posta gerekli."});
+}
+</script>
+</body>
+</html>

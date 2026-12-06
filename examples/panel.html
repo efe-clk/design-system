@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab paneli</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../build/tokens.css">
+<link rel="stylesheet" href="base.css">
+<style>
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<style>
+.rail{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-6) var(--space-4);border-right:var(--border-width-default) solid var(--semantic-border);background:var(--semantic-bg-raised);position:sticky;top:0;height:100vh}
+.rail .logo{margin-bottom:var(--space-8)}
+.rail a.i{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);color:var(--semantic-text-muted);text-decoration:none;font-size:var(--font-size-sm);transition:background var(--motion-transition-hover),color var(--motion-transition-hover)}
+.rail a.i:hover{background:var(--semantic-surface-hover);color:var(--semantic-text)}
+.rail a.i.on{background:var(--semantic-accent-tint);color:var(--semantic-link)}
+.rail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail .bot{margin-top:auto;font-size:var(--font-size-xs);color:var(--semantic-text-disabled)}
+</style>
+<aside class="rail">
+  <a class="logo" href="#top"><b>VD</b>homelab</a>
+  <a class="i on" href="#top"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Genel bakış</a>
+  <a class="i" href="#servisler"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg>Servisler</a>
+  <a class="i" href="#deploy"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg>Dağıtımlar</a>
+  <a class="i" href="#log"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Kayıtlar</a>
+  <div class="bot mono">vds · 6 vCPU · 10 GB</div>
+</aside>
+
+<style>
+.main{padding:var(--space-8);display:grid;gap:var(--space-6);align-content:start}
+@media(max-width:640px){.main{padding:var(--space-4)}}
+.mbar{display:none;justify-content:space-between;align-items:center;padding-bottom:var(--space-4);border-bottom:var(--border-width-default) solid var(--semantic-border)}
+@media(max-width:860px){.mbar{display:flex}}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);flex-wrap:wrap}
+.head h1{font-size:clamp(var(--font-size-2xl),3vw,var(--font-size-4xl))}
+.head p{color:var(--semantic-text-muted);font-size:var(--font-size-sm);margin-top:var(--space-1)}
+.live{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-xs);color:var(--semantic-text-muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--semantic-success);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:var(--space-4) var(--space-5)}
+.kpi small{display:block;font-size:var(--font-size-xs);color:var(--semantic-text-muted);margin-bottom:var(--space-2)}
+.kpi b{font-size:var(--font-size-3xl);font-weight:var(--font-weight-semibold);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.kpi b span{font-size:var(--font-size-base);color:var(--semantic-text-muted);font-weight:var(--font-weight-regular)}
+.kpi .bar{height:4px;border-radius:2px;background:var(--semantic-bg-raised);margin-top:var(--space-3);overflow:hidden}
+.kpi .bar i{display:block;height:100%;background:var(--semantic-accent);border-radius:2px;transition:width var(--motion-duration-slow) var(--motion-easing-standard)}
+.kpi .bar i.hot{background:var(--semantic-accent-2)}
+</style>
+<main class="main" id="top">
+  <div class="mbar"><a class="logo" href="#top"><b>VD</b>homelab</a><span class="mono muted" style="font-size:var(--font-size-xs)">6 vCPU · 10 GB</span></div>
+  <div class="head">
+    <div><h1>Sunucu sağlıklı, 11 servisin 10'u çalışıyor</h1><p>Bir servis yeniden başlatılmayı bekliyor. Disk kullanımı son 30 günde %4 arttı.</p></div>
+    <span class="live"><i></i>Canlı · her 2 sn</span>
+  </div>
+  <p class="sample">Bu paneldeki bütün sayılar, servisler ve kayıtlar örnek veridir.</p>
+  <div class="kpis" id="kpis"></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--space-6)}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap}
+.chead h3{font-size:var(--font-size-base)}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--radius-md);background:var(--semantic-bg-raised);border:var(--border-width-default) solid var(--semantic-border)}
+.seg button{height:28px;padding:0 var(--space-3);border:0;border-radius:6px;background:none;color:var(--semantic-text-muted);font:inherit;font-size:var(--font-size-xs);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--semantic-accent-tint);color:var(--semantic-link)}
+.fig{position:relative;height:240px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:var(--space-4);font-size:var(--font-size-xs);color:var(--semantic-text-muted);margin-top:var(--space-3)}
+.leg span::before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+</style>
+  <div class="two">
+    <section class="card">
+      <div class="chead"><h3>İşlemci ve bellek</h3><div class="seg" role="group" aria-label="Zaman aralığı"><button aria-pressed="true" data-r="60">1 sa</button><button aria-pressed="false" data-r="24">24 sa</button><button aria-pressed="false" data-r="7">7 gün</button></div></div>
+      <div class="fig"><svg id="chart" role="img" aria-label="İşlemci ve bellek kullanımı grafiği"></svg></div>
+      <div class="leg"><span style="--c:var(--semantic-accent)">İşlemci %</span><span style="--c:var(--semantic-accent-2)">Bellek %</span></div>
+    </section>
+
+<style>
+.dep{list-style:none;padding:0;display:grid}
+.dep li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;padding:var(--space-3) 0;border-bottom:var(--border-width-default) solid var(--semantic-border);font-size:var(--font-size-sm)}
+.dep li:last-child{border:0}
+.dep i{width:8px;height:8px;border-radius:50%}
+.dep small{display:block;color:var(--semantic-text-muted);font-size:var(--font-size-xs)}
+.dep time{font-family:var(--font-family-mono);font-size:var(--font-size-xs);color:var(--semantic-text-muted);white-space:nowrap}
+</style>
+    <section class="card" id="deploy">
+      <div class="chead"><h3>Son dağıtımlar</h3><a class="btn btn-ghost btn-sm" href="#deploy">Tümü</a></div>
+      <ul class="dep" id="dep"></ul>
+    </section>
+  </div>
+
+<style>
+.svc{width:100%;border-collapse:collapse;font-size:var(--font-size-sm)}
+.svc th,.svc td{text-align:left;padding:var(--space-3);border-bottom:var(--border-width-default) solid var(--semantic-border);white-space:nowrap}
+.svc th{color:var(--semantic-text-muted);font-weight:var(--font-weight-medium);font-size:var(--font-size-xs)}
+.svc td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--font-family-mono);font-size:var(--font-size-xs)}
+.svc tbody tr{transition:background var(--motion-transition-hover)}
+.svc tbody tr:hover{background:var(--semantic-surface-hover)}
+.st{display:inline-flex;align-items:center;gap:6px}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tw{overflow-x:auto}
+.tools{display:flex;gap:var(--space-3);flex-wrap:wrap}
+.tools .input{width:220px}
+</style>
+  <section class="card" id="servisler">
+    <div class="chead"><h3>Servisler</h3><div class="tools"><input class="input" id="sq" type="search" placeholder="Servis ara" aria-label="Servis ara"></div></div>
+    <div class="tw"><table class="svc"><thead><tr><th>Servis</th><th>Durum</th><th>Alan adı</th><th style="text-align:right">CPU</th><th style="text-align:right">Bellek</th><th></th></tr></thead><tbody id="svc"></tbody></table></div>
+  </section>
+
+<style>
+.log{background:var(--semantic-bg-raised);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-md);padding:var(--space-4);height:220px;overflow:auto;font-family:var(--font-family-mono);font-size:12px;line-height:1.8}
+.log div{white-space:pre;animation:in var(--motion-duration-base) var(--motion-easing-enter)}
+.log .t{color:var(--semantic-text-disabled)}.log .w{color:var(--semantic-accent-2-text)}.log .ok{color:var(--semantic-success)}.log .s{color:var(--semantic-link)}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+</style>
+  <section class="card" id="log">
+    <div class="chead"><h3>Canlı kayıt</h3><button class="btn btn-secondary btn-sm" id="pause" type="button">Duraklat</button></div>
+    <div class="log" id="logs" aria-live="off"></div>
+  </section>
+</main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cpu=23,mem=58;const disk=64,net=12.4;
+const kp=document.getElementById("kpis");
+function kpis(){kp.innerHTML=[["İşlemci",cpu,"%",cpu],["Bellek",(mem/10).toFixed(1).replace(".",","),"/ 10 GB",mem],["Disk",disk,"%",disk,1],["Ağ",net.toFixed(1).replace(".",",")," MB/s",net*4]].map(([l,v,u,p,h])=>`<div class="card kpi"><small>${l}</small><b>${v}<span> ${u}</span></b><div class="bar"><i class="${h?"hot":""}" style="width:${Math.min(100,Math.round(p))}%"></i></div></div>`).join("")}
+kpis();
+let N=60;const gen=(n,b,v)=>{let x=b;return Array.from({length:n},()=>(x=Math.max(5,Math.min(95,x+(Math.random()-.5)*v))))};
+let A=gen(N,25,8),B=gen(N,58,3);
+const s=document.getElementById("chart");
+function draw(){const W=s.clientWidth,H=s.clientHeight,pl=W<520?24:34,pb=20,pt=8;const x=i=>pl+i*(W-pl-8)/(A.length-1),y=v=>pt+(H-pt-pb)*(1-v/100);
+ const line=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+ let g="";for(const t of [0,25,50,75,100]){g+=`<line x1="${pl}" x2="${W-8}" y1="${y(t)}" y2="${y(t)}" stroke="var(--semantic-border)"/>`;if(W>=520||t%50===0)g+=`<text x="${pl-8}" y="${y(t)+4}" text-anchor="end" fill="var(--semantic-text-disabled)" font-size="11" font-family="JetBrains Mono,monospace">${t}</text>`}
+ s.innerHTML=g+`<path d="${line(A)} L${x(A.length-1)} ${y(0)} L${x(0)} ${y(0)}Z" fill="var(--semantic-accent)" opacity=".12"/><path d="${line(A)}" fill="none" stroke="var(--semantic-accent)" stroke-width="2"/><path d="${line(B)}" fill="none" stroke="var(--semantic-accent-2)" stroke-width="2"/><circle cx="${x(A.length-1)}" cy="${y(A[A.length-1])}" r="4" fill="var(--semantic-link)"/>`}
+const ro=new ResizeObserver(draw);ro.observe(s);
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));N=+b.dataset.r;A=gen(N,25,b.dataset.r==="60"?8:14);B=gen(N,58,b.dataset.r==="60"?3:6);draw()}));
+
+const deps=[["spc26","Görsel dili design-system'e geçir","2 dk",1],["romlab.dev","Ana sayfa taslağı","3 sa",1],["blog","Hugo 0.140 güncellemesi","dün",1],["osiris","Bağımlılık güncellemesi","2 gün",0],["lismic-relay","Opus bit hızı ayarı","3 gün",1]];
+document.getElementById("dep").innerHTML=deps.map(([n,m,t,ok])=>`<li><i style="background:${ok?"var(--semantic-success)":"var(--semantic-danger)"}"></i><div><b style="font-weight:500">${esc(n)}</b><small>${esc(m)}</small></div><time>${t}</time></li>`).join("");
+
+const svcs=[["coolify","run","coolify.efecelik.net",3.1,812],["spc26","run","spc26.romlab.dev",.2,24],["romlab.dev","run","romlab.dev",.4,48],["blog","run","blog.efecelik.net",.1,22],["atlas","run","atlas.efecelik.net",.1,18],["osiris","run","osiris.efecelik.net",4.8,1240],["lismic-relay","run","relay.efecelik.net",1.6,96],["hermes-agent","run","—",6.2,1630],["postgres","run","—",2.4,410],["redis","run","—",.6,64],["uptime-kuma","wait","status.efecelik.net",0,0]];
+const sb=document.getElementById("svc"),sq=document.getElementById("sq");
+const stt={run:["Çalışıyor","var(--semantic-success)"],wait:["Yeniden başlatılmalı","var(--semantic-accent-2)"]};
+function svc(){const f=sq.value.trim().toLocaleLowerCase("tr");const r=svcs.filter(v=>v[0].includes(f)||v[2].includes(f));sb.innerHTML=r.length?r.map(([n,s,d,c,m])=>`<tr><td><b style="font-weight:500">${esc(n)}</b></td><td><span class="st" style="--c:${stt[s][1]}">${stt[s][0]}</span></td><td class="muted">${esc(d)}</td><td class="n">${c.toFixed(1).replace(".",",")} %</td><td class="n">${m} MB</td><td style="text-align:right">${s==="wait"?`<button class="btn btn-primary btn-sm" data-rs="${esc(n)}">Başlat</button>`:`<button class="btn btn-ghost btn-sm">Kayıtlar</button>`}</td></tr>`).join(""):`<tr><td colspan="6" class="muted" style="text-align:center;padding:var(--space-8)">“${esc(sq.value)}” ile eşleşen servis yok.</td></tr>`}
+svc();sq.addEventListener("input",svc);
+sb.addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(!b)return;b.disabled=true;b.textContent="Başlatılıyor…";setTimeout(()=>{svcs.find(v=>v[0]===b.dataset.rs)[1]="run";svcs.find(v=>v[0]===b.dataset.rs)[3]=.3;svcs.find(v=>v[0]===b.dataset.rs)[4]=86;svc();document.querySelector(".head h1").textContent="Sunucu sağlıklı, 11 servisin 11'i çalışıyor";document.querySelector(".head p").textContent="Bütün servisler ayakta. Disk kullanımı son 30 günde %4 arttı.";add("ok","uptime-kuma başlatıldı")},1200)});
+
+const lg=document.getElementById("logs");let paused=false;
+const msgs=[["s","GET /api/phones 200 12ms"],["s","GET / 200 4ms"],["ok","healthcheck spc26 ok"],["w","osiris: yavaş sorgu 820ms"],["s","POST /relay/session 201 31ms"],["ok","yedek tamamlandı: postgres 41 MB"],["s","GET /feed.xml 304 2ms"]];
+function add(c,m){const d=new Date();const t=d.toLocaleTimeString("tr-TR");const el=document.createElement("div");el.innerHTML=`<span class="t">${t}</span>  <span class="${c}">${esc(m)}</span>`;lg.appendChild(el);while(lg.children.length>80)lg.firstChild.remove();lg.scrollTop=lg.scrollHeight}
+for(let i=0;i<8;i++){const[c,m]=msgs[i%msgs.length];add(c,m)}
+document.getElementById("pause").addEventListener("click",e=>{paused=!paused;e.target.textContent=paused?"Devam et":"Duraklat"});
+setInterval(()=>{cpu=Math.max(5,Math.min(90,Math.round(cpu+(Math.random()-.5)*10)));mem=Math.max(40,Math.min(80,Math.round(mem+(Math.random()-.5)*3)));kpis();A.push(cpu);A.shift();B.push(mem);B.shift();draw();if(!paused){const[c,m]=msgs[Math.floor(Math.random()*msgs.length)];add(c,m)}},2000);
+}
+</script>
+</body>
+</html>
