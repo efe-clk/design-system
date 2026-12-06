@@ -1,0 +1,41 @@
+schema_version = 1
+title = "Proje Kataloğu"
+author = "Efe Çelik"
+base_url = "https://projects.example.com/"
+default_lang = "tr"
+theme = "ds"
+
+[menu]
+main = [
+  { title = "Projeler", url = "/projeler/" },
+  { title = "Kategoriler", url = "/categories/" },
+  { title = "Teknolojiler", url = "/tags/" },
+]
+
+[taxonomies]
+tags = { title = "Etiketler" }
+categories = { title = "Kategoriler" }
+
+[build]
+minify = true
+sitemap = true
+robots = true
+not_found = true
+search = true
+math = "mathml"
+
+[feeds]
+formats = ["atom", "rss", "json"]
+limit = 20
+
+[extra]
+mark = "EÇ"
+
+[env.development]
+base_url = "http://localhost:1111"
+build = { drafts = true, future = true }
+
+# Örnek galerisi için: sitenin bir alt yolda yayınlanmış kopyası.
+[env.gallery]
+base_url = "https://gallery.example/projects/"
+build = { search = false, sitemap = false, robots = false }

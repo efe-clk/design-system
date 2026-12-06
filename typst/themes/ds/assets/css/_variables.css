@@ -1,0 +1,24 @@
+/* The theme's variables, mapped onto efe-clk/design-system tokens
+   (`_tokens.css`, a copy of build/tokens.css). Dark only. */
+:root {
+  color-scheme: dark;
+  --font-body: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --measure: var(--size-content-max);
+  --wide: var(--size-page-max);
+  --space: var(--space-6);
+  --radius: var(--radius-md);
+
+  --bg: var(--semantic-bg);
+  --bg-soft: var(--semantic-surface);
+  --text: var(--semantic-text);
+  --muted: var(--semantic-text-muted);
+  --border: var(--semantic-border);
+  --accent: var(--semantic-link);
+  --accent-text: var(--semantic-on-accent);
+  --mark: var(--semantic-accent-2-tint);
+  --note-bg: var(--semantic-accent-tint);
+  --note-border: var(--semantic-accent);
+  --warning-bg: var(--semantic-accent-2-tint);
+  --warning-border: var(--semantic-accent-2);
+}

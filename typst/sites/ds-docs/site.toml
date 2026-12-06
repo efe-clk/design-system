@@ -1,0 +1,41 @@
+schema_version = 1
+title = "Görsel Dil"
+author = "Efe Çelik"
+base_url = "https://ds-docs.example.com/"
+default_lang = "tr"
+theme = "ds"
+
+[menu]
+main = [
+  { title = "Belgeler", url = "/belgeler/" },
+  { title = "Kullanım", url = "/belgeler/kullanim/" },
+  { title = "GitHub", url = "https://github.com/efe-clk/design-system" },
+]
+
+[taxonomies]
+tags = { title = "Etiketler" }
+categories = { title = "Kategoriler" }
+
+[build]
+minify = true
+sitemap = true
+robots = true
+not_found = true
+search = true
+math = "mathml"
+
+[feeds]
+formats = ["atom", "rss", "json"]
+limit = 20
+
+[extra]
+mark = "DS"
+
+[env.development]
+base_url = "http://localhost:1111"
+build = { drafts = true, future = true }
+
+# Örnek galerisi için: sitenin bir alt yolda yayınlanmış kopyası.
+[env.gallery]
+base_url = "https://gallery.example/ds-docs/"
+build = { search = false, sitemap = false, robots = false }

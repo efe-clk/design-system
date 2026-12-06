@@ -1,0 +1,11 @@
+/* The ds theme: tfw's default theme dressed in efe-clk/design-system.
+   A site replaces any part with a file at the same path in its `assets/`. */
+@import "_tokens.css";
+@import "_variables.css";
+@import "_base.css";
+@import "_layout.css";
+@import "_content.css";
+@import "_code.css";
+@import "_components.css";
+@import "_ds.css";
+@import "_site.css";

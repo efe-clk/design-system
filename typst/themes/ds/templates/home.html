@@ -1,0 +1,20 @@
+{#- A landing page: `template: "home.html"`. Frontmatter fields it reads
+    (all optional): `badge`, `cta` and `cta2` (each `(text: "...", url: "/...")`),
+    `list` (a collection name) with `list_title` and `list_count`. -#}
+{% extends "base.html" %}
+{% set fm = page.frontmatter %}
+{% block main %}
+<article class="home">
+<header class="hero">
+{% if fm.badge is defined %}<p class="badge dot">{{ fm.badge }}</p>
+{% endif %}<h1>{{ page.title }}</h1>
+{% if page.summary %}<p class="lead">{{ page.summary }}</p>
+{% endif %}{% if fm.cta is defined %}<p class="hero-actions"><a class="btn btn-primary btn-lg" href="{{ url(fm.cta.url) }}">{{ fm.cta.text }}</a>{% if fm.cta2 is defined %}<a class="btn btn-secondary btn-lg" href="{{ url(fm.cta2.url) }}">{{ fm.cta2.text }}</a>{% endif %}</p>
+{% endif %}</header>
+{{ page.content }}
+{% if fm.list is defined and collections[fm.list] is defined %}<section class="latest" aria-labelledby="latest-title">
+<h2 id="latest-title">{{ fm.list_title if fm.list_title is defined else t("home.latest") }}</h2>
+{% set items = collections[fm.list][:(fm.list_count if fm.list_count is defined else 3)] %}{% include "partials/page-list.html" %}
+</section>
+{% endif %}</article>
+{% endblock %}

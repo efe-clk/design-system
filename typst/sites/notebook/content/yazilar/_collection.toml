@@ -1,0 +1,4 @@
+title = "Yazılar"
+sort_by = "date"
+paginate = 6
+feed = true
