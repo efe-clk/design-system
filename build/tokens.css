@@ -4,28 +4,57 @@
 
 :root {
   --color-black: #0a0a0a;
+  --color-gray-50: #fafafa;
   --color-gray-100: #ededed;
+  --color-gray-200: #e4e4e7;
+  --color-gray-300: #d4d4d8;
   --color-gray-400: #a1a1aa;
   --color-gray-500: #71717a;
+  --color-gray-600: #52525b;
   --color-gray-700: #3f3f46;
   --color-gray-800: #27272a;
   --color-gray-850: #1f1f23;
   --color-gray-900: #18181b;
   --color-gray-950: #111113;
   --color-gray-white: #ffffff;
+  --color-purple-50: #f5f3ff;
+  --color-purple-100: #ede9fe;
+  --color-purple-200: #ddd6fe;
+  --color-purple-300: #c4b5fd;
   --color-purple-400: #a78bfa;
   --color-purple-500: #8b5cf6;
   --color-purple-600: #7c3aed;
   --color-purple-700: #6d28d9;
+  --color-purple-800: #5b21b6;
+  --color-purple-900: #4c1d95;
   --color-purple-950: #2e1065;
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
   --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
   --color-orange-500: #f97316;
   --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+  --color-orange-800: #9a3412;
+  --color-orange-900: #7c2d12;
   --color-orange-950: #431407;
   --color-red-500: #ef4444;
   --color-green-500: #22c55e;
   --color-alpha-black-60: rgba(0, 0, 0, 0.6); /** Gölge ve perde */
   --color-alpha-purple-30: rgba(124, 58, 237, 0.3); /** Odak halkası parıltısı */
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-900: #164e63;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-900: #881337;
+  --color-lime-300: #bef264;
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
+  --color-lime-900: #365314;
   --font-family-sans: Inter, system-ui, sans-serif;
   --font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-weight-regular: 400;
@@ -40,9 +69,13 @@
   --font-size-3xl: 30px;
   --font-size-4xl: 36px;
   --font-size-5xl: 48px;
+  --font-size-6xl: 64px;
+  --font-size-7xl: 88px;
   --font-line-height-tight: 1.2;
   --font-line-height-normal: 1.5;
   --font-line-height-relaxed: 1.7;
+  --font-letter-spacing-tight: -0.02em;
+  --font-letter-spacing-display: -0.04em;
   --space-0: 0px;
   --space-1: 4px;
   --space-2: 8px;
@@ -109,6 +142,16 @@
   --component-input-height: var(--size-control);
   --component-input-radius: var(--radius-md);
   --component-badge-radius: var(--radius-full);
+  --expressive-gradient-dusk: linear-gradient(135deg, #6d28d9 0%, #f97316 100%); /** Mordan turuncuya: açılış, kapak */
+  --expressive-gradient-night: linear-gradient(135deg, #2e1065 0%, #0a0a0a 100%); /** Derin zemin geçişi */
+  --expressive-gradient-ember: linear-gradient(135deg, #ea580c 0%, #f43f5e 100%); /** Sıcak vurgu */
+  --expressive-dataviz-1: var(--color-purple-400);
+  --expressive-dataviz-2: var(--color-orange-400);
+  --expressive-dataviz-3: var(--color-cyan-400);
+  --expressive-dataviz-4: var(--color-rose-400);
+  --expressive-dataviz-5: var(--color-lime-400);
+  --expressive-dataviz-6: var(--color-gray-400);
+  --expressive-glow-purple: 0px 0px 48px 0px var(--color-alpha-purple-30); /** İllüstrasyonlarda ışık */
   --component-button-primary-bg: var(--semantic-accent);
   --component-button-primary-bg-hover: var(--semantic-accent-hover);
   --component-button-primary-text: var(--semantic-on-accent);

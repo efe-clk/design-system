@@ -5,7 +5,8 @@ Tüm projelerde kullanılan kişisel görsel dil.
 | Dosya | İçerik |
 |---|---|
 | `tokens.json` | Tek kaynak: renk, font, boşluk, köşe, gölge, animasyon (DTCG 2025.10 formatı) |
-| `DESIGN.md` | İlkeler ve bileşen kuralları |
+| `DESIGN.md` | Üç katmanlı rehber: sabit (kimlik), esnek (varsayılan), serbest (ifade) |
+| `AGENTS.md` | Bu görsel dili kullanan yapay zeka için kısa talimatlar (`CLAUDE.md` onu okur) |
 | `build/tokens.css` | `tokens.json` dosyasından üretilen CSS değişkenleri (elle düzenlenmez) |
 | `preview.html` | Bütün bileşenlerin canlı önizlemesi |
 | `typst/` | typst-for-web teması (`ds`) ve onunla yazılmış beş örnek site |
