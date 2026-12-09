@@ -3,44 +3,44 @@
  */
 
 :root {
-  --color-black: #0a0a0a;
+  --color-black: #0a0a0a; /** Zemin */
   --color-gray-50: #fafafa;
-  --color-gray-100: #ededed;
+  --color-gray-100: #ededed; /** Ana metin */
   --color-gray-200: #e4e4e7;
   --color-gray-300: #d4d4d8;
-  --color-gray-400: #a1a1aa;
-  --color-gray-500: #71717a;
+  --color-gray-400: #a1a1aa; /** Soluk metin */
+  --color-gray-500: #71717a; /** Pasif metin */
   --color-gray-600: #52525b;
-  --color-gray-700: #3f3f46;
-  --color-gray-800: #27272a;
-  --color-gray-850: #1f1f23;
-  --color-gray-900: #18181b;
-  --color-gray-950: #111113;
+  --color-gray-700: #3f3f46; /** Güçlü kenarlık */
+  --color-gray-800: #27272a; /** Kenarlık */
+  --color-gray-850: #1f1f23; /** Hover yüzey */
+  --color-gray-900: #18181b; /** Yüzey */
+  --color-gray-950: #111113; /** Yükseltilmiş zemin */
   --color-gray-white: #ffffff;
   --color-purple-50: #f5f3ff;
   --color-purple-100: #ede9fe;
   --color-purple-200: #ddd6fe;
   --color-purple-300: #c4b5fd;
-  --color-purple-400: #a78bfa;
-  --color-purple-500: #8b5cf6;
-  --color-purple-600: #7c3aed;
-  --color-purple-700: #6d28d9;
+  --color-purple-400: #a78bfa; /** Bağlantı, odak halkası */
+  --color-purple-500: #8b5cf6; /** Hover */
+  --color-purple-600: #7c3aed; /** Ana vurgu */
+  --color-purple-700: #6d28d9; /** Basılı */
   --color-purple-800: #5b21b6;
   --color-purple-900: #4c1d95;
-  --color-purple-950: #2e1065;
+  --color-purple-950: #2e1065; /** Mor zemin tonu */
   --color-orange-50: #fff7ed;
   --color-orange-100: #ffedd5;
   --color-orange-200: #fed7aa;
-  --color-orange-300: #fdba74;
+  --color-orange-300: #fdba74; /** Durum metni */
   --color-orange-400: #fb923c;
-  --color-orange-500: #f97316;
+  --color-orange-500: #f97316; /** İkincil vurgu */
   --color-orange-600: #ea580c;
   --color-orange-700: #c2410c;
   --color-orange-800: #9a3412;
   --color-orange-900: #7c2d12;
-  --color-orange-950: #431407;
-  --color-red-500: #ef4444;
-  --color-green-500: #22c55e;
+  --color-orange-950: #431407; /** Turuncu zemin tonu */
+  --color-red-500: #ef4444; /** Hata (yardımcı renk) */
+  --color-green-500: #22c55e; /** Başarı (yardımcı renk) */
   --color-alpha-black-60: rgba(0, 0, 0, 0.6); /** Gölge ve perde */
   --color-alpha-purple-30: rgba(124, 58, 237, 0.3); /** Odak halkası parıltısı */
   --color-cyan-300: #67e8f9;

@@ -1,3 +1,4 @@
+import { copyFile } from 'node:fs/promises';
 import StyleDictionary from 'style-dictionary';
 
 const hex = (c) => (c && typeof c === 'object' ? c.hex : c);
@@ -19,7 +20,13 @@ StyleDictionary.registerTransform({
   name: 'ds/letter-spacing-em',
   type: 'value',
   filter: (t) => t.path.includes('letter-spacing'),
-  transform: (t) => `${(t.original.$value ?? t.original.value).value}em`,
+  transform: (t) => {
+    // Değer { value, unit } nesnesi, düz sayı ya da "-0.02em" gibi bir metin olabilir
+    const raw = t.original.$value ?? t.original.value;
+    const n = Number(raw && typeof raw === 'object' ? raw.value : Number.parseFloat(raw));
+    if (!Number.isFinite(n)) throw new Error(`Harf aralığı okunamadı: ${t.path.join('.')}`);
+    return `${n}em`;
+  },
 });
 
 const sd = new StyleDictionary({
@@ -31,9 +38,13 @@ const sd = new StyleDictionary({
       files: [{
         destination: 'tokens.css',
         format: 'css/variables',
-        options: { outputReferences: (token) => (token.$type ?? token.type) !== 'gradient' }
-      }]
-    }
-  }
+        options: { outputReferences: (token) => (token.$type ?? token.type) !== 'gradient' },
+      }],
+    },
+  },
 });
+
 await sd.buildAllPlatforms();
+
+// Typst teması aynı üretilen dosyayı kullanır; iki kopyanın ayrışmasını engeller.
+await copyFile('build/tokens.css', 'typst/themes/ds/assets/css/_tokens.css');
