@@ -23,7 +23,7 @@ StyleDictionary.registerTransform({
   transform: (t) => {
     // Değer { value, unit } nesnesi, düz sayı ya da "-0.02em" gibi bir metin olabilir
     const raw = t.original.$value ?? t.original.value;
-    const n = Number(raw && typeof raw === 'object' ? raw.value : parseFloat(raw));
+    const n = Number(raw && typeof raw === 'object' ? raw.value : Number.parseFloat(raw));
     if (!Number.isFinite(n)) throw new Error(`Harf aralığı okunamadı: ${t.path.join('.')}`);
     return `${n}em`;
   },
@@ -38,12 +38,13 @@ const sd = new StyleDictionary({
       files: [{
         destination: 'tokens.css',
         format: 'css/variables',
-        options: { outputReferences: (token) => (token.$type ?? token.type) !== 'gradient' }
-      }]
-    }
-  }
+        options: { outputReferences: true },
+      }],
+    },
+  },
 });
+
 await sd.buildAllPlatforms();
 
-// Typst teması aynı dosyanın kopyasını kullanır; elle kopyalamak gerekmesin
+// Typst teması aynı üretilen dosyayı kullanır; iki kopyanın ayrışmasını engeller.
 await copyFile('build/tokens.css', 'typst/themes/ds/assets/css/_tokens.css');
