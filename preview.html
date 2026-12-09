@@ -7,30 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="build/tokens.css">
+<link rel="stylesheet" href="build/layout.css">
 <style>
 *{box-sizing:border-box;margin:0}
 body{background:var(--semantic-bg);color:var(--semantic-text);font-family:var(--font-family-sans);font-size:var(--font-size-base);line-height:var(--font-line-height-relaxed);-webkit-font-smoothing:antialiased}
 .page{max-width:var(--size-page-max);margin:0 auto;padding:var(--space-16) var(--space-8);animation:page-in var(--motion-duration-page) var(--motion-easing-enter) both}
-@media (max-width:640px){.page{padding:var(--space-12) var(--space-4)}}
+@media(max-width:640px){.page{padding:var(--space-12) var(--space-4)}}
 section{margin-bottom:var(--space-16)}
-h1{font-size:var(--font-size-5xl);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-tight);letter-spacing:-0.02em}
-h2{font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-tight);letter-spacing:-0.02em;margin-bottom:var(--space-6)}
+h1{font-size:var(--font-size-5xl);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-tight);letter-spacing:var(--font-letter-spacing-tight)}
+h2{font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-tight);letter-spacing:var(--font-letter-spacing-tight);margin-bottom:var(--space-6)}
 .lead{color:var(--semantic-text-muted);font-size:var(--font-size-lg);margin-top:var(--space-3);max-width:var(--size-content-max)}
 .label{font-size:var(--font-size-xs);font-weight:var(--font-weight-medium);color:var(--semantic-text-muted)}
 .mono{font-family:var(--font-family-mono);font-size:var(--font-size-xs)}
 .row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4)}
-
 .swatch{background:var(--component-card-bg);border:var(--border-width-default) solid var(--component-card-border);border-radius:var(--radius-lg);overflow:hidden}
 .swatch div:first-child{height:72px}
 .swatch div:last-child{padding:var(--space-3) var(--space-4);display:flex;flex-direction:column}
-
 .type-row{display:flex;align-items:baseline;gap:var(--space-6);padding:var(--space-4) 0;border-bottom:var(--border-width-default) solid var(--semantic-border)}
 .type-row .label{width:120px;flex-shrink:0}
-
 .btn{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--component-button-height);padding:0 var(--component-button-padding-x);border-radius:var(--component-button-radius);font:inherit;font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);border:var(--border-width-default) solid transparent;cursor:pointer;transition:background var(--motion-transition-hover),border-color var(--motion-transition-hover),color var(--motion-transition-hover),transform var(--motion-transition-hover),box-shadow var(--motion-transition-hover)}
 .btn:hover{transform:translateY(-1px)}
-.btn:active{transform:scale(0.97);transition-duration:var(--motion-duration-instant)}
+.btn:active{transform:scale(.97);transition-duration:var(--motion-duration-instant)}
 .btn:focus-visible{outline:none;box-shadow:var(--shadow-glow)}
 .btn-primary{background:var(--component-button-primary-bg);color:var(--component-button-primary-text)}
 .btn-primary:hover{background:var(--component-button-primary-bg-hover)}
@@ -42,17 +40,14 @@ h2{font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);line-h
 .btn-danger{background:var(--semantic-danger);color:var(--color-gray-white)}
 .btn-sm{height:var(--size-control-sm);padding:0 var(--space-3)}
 .btn-lg{height:var(--size-control-lg);padding:0 var(--space-6);font-size:var(--font-size-base)}
-
 .card{background:var(--component-card-bg);border:var(--border-width-default) solid var(--component-card-border);border-radius:var(--component-card-radius);padding:var(--component-card-padding)}
 .card-link{cursor:pointer;transition:background var(--motion-transition-hover),border-color var(--motion-transition-hover),transform var(--motion-transition-hover)}
 .card-link:hover{background:var(--semantic-surface-hover);border-color:var(--semantic-border-strong);transform:translateY(-2px)}
 .card h3{font-size:var(--font-size-lg);font-weight:var(--font-weight-medium);margin:var(--space-3) 0 var(--space-1)}
 .card p{color:var(--semantic-text-muted);font-size:var(--font-size-sm);line-height:var(--font-line-height-normal)}
-
 .badge{display:inline-flex;align-items:center;gap:6px;padding:2px var(--space-3);border-radius:var(--component-badge-radius);background:var(--component-badge-bg);color:var(--component-badge-text);font-size:var(--font-size-xs);font-weight:var(--font-weight-medium)}
 .badge-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--semantic-accent-2)}
 .badge-purple{background:var(--semantic-accent-tint);color:var(--semantic-link)}
-
 .field{display:flex;flex-direction:column;gap:var(--space-2);max-width:360px}
 .field label{font-size:var(--font-size-sm);color:var(--semantic-text-muted)}
 .input{height:var(--component-input-height);padding:0 var(--space-3);background:var(--component-input-bg);border:var(--border-width-default) solid var(--component-input-border);border-radius:var(--component-input-radius);color:var(--semantic-text);font:inherit;font-size:var(--font-size-sm);transition:border-color var(--motion-transition-hover),box-shadow var(--motion-transition-hover)}
@@ -60,170 +55,55 @@ h2{font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);line-h
 .input:focus{outline:none;border-color:var(--component-input-border-focus);box-shadow:var(--shadow-glow)}
 .input.error{border-color:var(--semantic-danger)}
 .hint-error{font-size:var(--font-size-xs);color:var(--semantic-danger);display:flex;gap:6px}
-
 a.link{color:var(--semantic-link);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--motion-transition-hover)}
 a.link:hover{background-size:100% 1px}
-
 .menu-wrap{position:relative;display:inline-block}
-.menu{position:absolute;top:calc(100% + var(--space-2));left:0;min-width:200px;background:var(--semantic-surface);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-1);opacity:0;transform:translateY(8px) scale(0.98);transform-origin:top left;pointer-events:none;transition:opacity calc(var(--motion-duration-base) * 0.7) var(--motion-easing-exit),transform calc(var(--motion-duration-base) * 0.7) var(--motion-easing-exit);z-index:10}
+.menu{position:absolute;top:calc(100% + var(--space-2));left:0;min-width:200px;background:var(--semantic-surface);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:var(--space-1);opacity:0;transform:translateY(8px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity calc(var(--motion-duration-base) * .7) var(--motion-easing-exit),transform calc(var(--motion-duration-base) * .7) var(--motion-easing-exit);z-index:var(--z-index-dropdown)}
 .menu.open{opacity:1;transform:none;pointer-events:auto;transition:opacity var(--motion-duration-base) var(--motion-easing-spring),transform var(--motion-duration-base) var(--motion-easing-spring)}
 .menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--semantic-text);font:inherit;font-size:var(--font-size-sm);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);cursor:pointer}
 .menu button:hover{background:var(--semantic-surface-hover)}
-
-.overlay{position:fixed;inset:0;background:var(--color-alpha-black-60);display:flex;align-items:center;justify-content:center;padding:var(--space-4);opacity:0;pointer-events:none;transition:opacity calc(var(--motion-duration-slow) * 0.7) var(--motion-easing-exit);z-index:20}
+.overlay{position:fixed;inset:0;background:var(--color-alpha-black-60);display:flex;align-items:center;justify-content:center;padding:var(--space-4);opacity:0;pointer-events:none;transition:opacity calc(var(--motion-duration-slow) * .7) var(--motion-easing-exit);z-index:var(--z-index-overlay)}
 .overlay.open{opacity:1;pointer-events:auto;transition:opacity var(--motion-duration-slow) var(--motion-easing-enter)}
-.modal{background:var(--semantic-surface);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-6);max-width:420px;width:100%;transform:translateY(24px) scale(0.96);transition:transform calc(var(--motion-duration-slow) * 0.7) var(--motion-easing-exit)}
+.modal{background:var(--semantic-surface);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-6);max-width:420px;width:100%;transform:translateY(24px) scale(.96);transition:transform calc(var(--motion-duration-slow) * .7) var(--motion-easing-exit)}
 .overlay.open .modal{transform:none;transition:transform var(--motion-duration-slow) var(--motion-easing-spring)}
 .modal h3{font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-2)}
 .modal p{color:var(--semantic-text-muted);font-size:var(--font-size-sm);margin-bottom:var(--space-6)}
-
 .list{padding:0;display:flex;flex-direction:column;gap:var(--space-2);max-width:420px}
 .list li{list-style:none;background:var(--semantic-surface);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:var(--font-size-sm);display:flex;justify-content:space-between;animation:item-in var(--motion-duration-base) var(--motion-easing-enter) both;animation-delay:calc(var(--i) * 40ms)}
-
 table{width:100%;border-collapse:collapse;font-size:var(--font-size-sm)}
 td{padding:var(--space-2) var(--space-3);border-bottom:var(--border-width-default) solid var(--semantic-border)}
 td:first-child{color:var(--semantic-text-muted)}
-
 @keyframes page-in{from{opacity:0;transform:translateY(16px)}}
 @keyframes item-in{from{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:150ms!important;animation-delay:0ms!important;transition-duration:150ms!important;transition-timing-function:linear!important}
-  .btn:hover,.btn:active,.card-link:hover,.menu,.modal,.overlay.open .modal{transform:none!important}
-  @keyframes page-in{from{opacity:0}}
-  @keyframes item-in{from{opacity:0}}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms!important;animation-delay:0ms!important;transition-duration:150ms!important;transition-timing-function:linear!important}.btn:hover,.btn:active,.card-link:hover,.menu,.modal,.overlay.open .modal{transform:none!important}@keyframes page-in{from{opacity:0}}@keyframes item-in{from{opacity:0}}}
 </style>
 </head>
 <body>
 <main class="page">
-
-<section>
-  <span class="badge badge-dot">v0.1</span>
-  <h1 style="margin-top:var(--space-4)">Görsel dil</h1>
-  <p class="lead">Tüm projeler için tek kaynak. Renkler, yazı, boşluk, bileşenler ve hareket. Her değer <span class="mono">build/tokens.css</span> dosyasından geliyor.</p>
-</section>
-
-<section>
-  <h2>Renkler</h2>
-  <div class="grid" id="swatches"></div>
-</section>
-
-<section>
-  <h2>Tipografi</h2>
-  <div class="type-row"><span class="label">5xl · 48</span><span style="font-size:var(--font-size-5xl);font-weight:600;line-height:1.2;letter-spacing:-0.02em">Sayfa başlığı</span></div>
-  <div class="type-row"><span class="label">2xl · 24</span><span style="font-size:var(--font-size-2xl);font-weight:600;letter-spacing:-0.02em">Bölüm başlığı</span></div>
-  <div class="type-row"><span class="label">lg · 18</span><span style="font-size:var(--font-size-lg);font-weight:500">Alt başlık</span></div>
-  <div class="type-row"><span class="label">base · 16</span><span>Pijamalı hasta yağız şoföre çabucak güvendi.</span></div>
-  <div class="type-row"><span class="label">sm · 14</span><span style="font-size:var(--font-size-sm)">Arayüz metni, menüler ve butonlar</span></div>
-  <div class="type-row"><span class="label">xs · 12</span><span style="font-size:var(--font-size-xs);font-weight:500;color:var(--semantic-text-muted)">Açıklama ve etiket</span></div>
-  <div class="type-row"><span class="label">mono · 14</span><span style="font-family:var(--font-family-mono);font-size:var(--font-size-sm)">cargo build --release 0123456789</span></div>
-</section>
-
-<section>
-  <h2>Butonlar</h2>
-  <div class="row" style="margin-bottom:var(--space-4)">
-    <button class="btn btn-primary">Proje oluştur</button>
-    <button class="btn btn-secondary">İptal</button>
-    <button class="btn btn-ghost">Ayarlar</button>
-    <button class="btn btn-danger">Sil</button>
-  </div>
-  <div class="row">
-    <button class="btn btn-primary btn-sm">Küçük</button>
-    <button class="btn btn-primary">Normal</button>
-    <button class="btn btn-primary btn-lg">Büyük</button>
-  </div>
-</section>
-
-<section>
-  <h2>Kartlar</h2>
-  <div class="grid">
-    <div class="card card-link"><span class="badge badge-dot">Yayında</span><h3>romlab.dev</h3><p>Topluluk ana sayfası, haberler ve forum.</p></div>
-    <div class="card card-link"><span class="badge badge-purple">Aktif</span><h3>spc26</h3><p>2026 akıllı telefon karşılaştırma sitesi.</p></div>
-    <div class="card"><span class="badge">Taslak</span><h3>Tıklanamaz kart</h3><p>Hover etkisi yok, sadece bilgi gösterir.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Formlar</h2>
-  <div style="display:flex;flex-direction:column;gap:var(--space-6)">
-    <div class="field"><label for="f1">Proje adı</label><input id="f1" class="input" placeholder="romlab-forum"></div>
-    <div class="field"><label for="f2">Alan adı</label><input id="f2" class="input error" value="romlab..dev"><span class="hint-error">⚠ Geçerli bir alan adı değil.</span></div>
-  </div>
-</section>
-
-<section>
-  <h2>Etiketler ve bağlantı</h2>
-  <div class="row" style="margin-bottom:var(--space-4)">
-    <span class="badge badge-dot">Yeni</span>
-    <span class="badge">Beta</span>
-    <span class="badge badge-purple">Seçili</span>
-  </div>
-  <p>Ayrıntılar için <a class="link" href="#">belgelere</a> bakılabilir.</p>
-</section>
-
-<section>
-  <h2>Hareket</h2>
-  <div class="row" style="margin-bottom:var(--space-8)">
-    <div class="menu-wrap">
-      <button class="btn btn-secondary" id="menuBtn">Menüyü aç ▾</button>
-      <div class="menu" id="menu"><button>Düzenle</button><button>Çoğalt</button><button>Arşivle</button></div>
-    </div>
-    <button class="btn btn-primary" id="modalBtn">Modalı aç</button>
-    <button class="btn btn-ghost" id="replay">Listeyi yeniden oynat</button>
-  </div>
-  <ul class="list" id="list"></ul>
-</section>
-
-<section>
-  <h2>Süreler</h2>
-  <table>
-    <tr><td>instant</td><td class="mono">80ms</td><td>Buton basma</td></tr>
-    <tr><td>fast</td><td class="mono">150ms</td><td>Hover, renk</td></tr>
-    <tr><td>base</td><td class="mono">240ms</td><td>Menü, popover</td></tr>
-    <tr><td>slow</td><td class="mono">360ms</td><td>Panel, modal</td></tr>
-    <tr><td>page</td><td class="mono">480ms</td><td>Sayfa geçişi</td></tr>
-  </table>
-</section>
-
+<section><span class="badge badge-dot">v0.1</span><h1 style="margin-top:var(--space-4)">Görsel dil</h1><p class="lead">Tüm projeler için tek kaynak. Renkler, yazı, boşluk, bileşenler ve hareket. Her değer <span class="mono">build/tokens.css</span> dosyasından geliyor.</p></section>
+<section><h2>Renkler</h2><div class="grid" id="swatches"></div></section>
+<section><h2>Tipografi</h2>
+<div class="type-row"><span class="label">5xl · 48</span><span style="font-size:var(--font-size-5xl);font-weight:600;line-height:1.2;letter-spacing:var(--font-letter-spacing-tight)">Sayfa başlığı</span></div>
+<div class="type-row"><span class="label">2xl · 24</span><span style="font-size:var(--font-size-2xl);font-weight:600;letter-spacing:var(--font-letter-spacing-tight)">Bölüm başlığı</span></div>
+<div class="type-row"><span class="label">lg · 18</span><span style="font-size:var(--font-size-lg);font-weight:500">Alt başlık</span></div>
+<div class="type-row"><span class="label">base · 16</span><span>Pijamalı hasta yağız şoföre çabucak güvendi.</span></div>
+<div class="type-row"><span class="label">sm · 14</span><span style="font-size:var(--font-size-sm)">Arayüz metni, menüler ve butonlar</span></div>
+<div class="type-row"><span class="label">xs · 12</span><span style="font-size:var(--font-size-xs);font-weight:500;color:var(--semantic-text-muted)">Açıklama ve etiket</span></div>
+<div class="type-row"><span class="label">mono · 14</span><span style="font-family:var(--font-family-mono);font-size:var(--font-size-sm)">cargo build --release 0123456789</span></div></section>
+<section><h2>Butonlar</h2><div class="row" style="margin-bottom:var(--space-4)"><button class="btn btn-primary">Proje oluştur</button><button class="btn btn-secondary">İptal</button><button class="btn btn-ghost">Ayarlar</button><button class="btn btn-danger">Sil</button></div><div class="row"><button class="btn btn-primary btn-sm">Küçük</button><button class="btn btn-primary">Normal</button><button class="btn btn-primary btn-lg">Büyük</button></div></section>
+<section><h2>Kartlar</h2><div class="grid"><div class="card card-link"><span class="badge badge-dot">Yayında</span><h3>romlab.dev</h3><p>Topluluk ana sayfası, haberler ve forum.</p></div><div class="card card-link"><span class="badge badge-purple">Aktif</span><h3>spc26</h3><p>2026 akıllı telefon karşılaştırma sitesi.</p></div><div class="card"><span class="badge">Taslak</span><h3>Tıklanamaz kart</h3><p>Hover etkisi yok, sadece bilgi gösterir.</p></div></div></section>
+<section><h2>Formlar</h2><div style="display:flex;flex-direction:column;gap:var(--space-6)"><div class="field"><label for="f1">Proje adı</label><input id="f1" class="input" placeholder="romlab-forum"></div><div class="field"><label for="f2">Alan adı</label><input id="f2" class="input error" value="romlab..dev"><span class="hint-error">⚠ Geçerli bir alan adı değil.</span></div></div></section>
+<section><h2>Etiketler ve bağlantı</h2><div class="row" style="margin-bottom:var(--space-4)"><span class="badge badge-dot">Yeni</span><span class="badge">Beta</span><span class="badge badge-purple">Seçili</span></div><p>Ayrıntılar için <a class="link" href="#">belgelere</a> bakılabilir.</p></section>
+<section><h2>Hareket</h2><div class="row" style="margin-bottom:var(--space-8)"><div class="menu-wrap"><button class="btn btn-secondary" id="menuBtn">Menüyü aç ▾</button><div class="menu" id="menu"><button>Düzenle</button><button>Çoğalt</button><button>Arşivle</button></div></div><button class="btn btn-primary" id="modalBtn">Modalı aç</button><button class="btn btn-ghost" id="replay">Listeyi yeniden oynat</button></div><ul class="list" id="list"></ul></section>
+<section><h2>Süreler</h2><table><tr><td>instant</td><td class="mono">80ms</td><td>Buton basma</td></tr><tr><td>fast</td><td class="mono">150ms</td><td>Hover, renk</td></tr><tr><td>base</td><td class="mono">240ms</td><td>Menü, popover</td></tr><tr><td>slow</td><td class="mono">360ms</td><td>Panel, modal</td></tr><tr><td>page</td><td class="mono">480ms</td><td>Sayfa geçişi</td></tr></table></section>
 </main>
-
-<div class="overlay" id="overlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h3 id="mt">Projeyi sil?</h3>
-    <p>Bu işlem geri alınamaz. Proje ve tüm dağıtımları kaldırılır.</p>
-    <div class="row" style="justify-content:flex-end">
-      <button class="btn btn-secondary" id="modalClose">İptal</button>
-      <button class="btn btn-danger" id="modalOk">Sil</button>
-    </div>
-  </div>
-</div>
-
+<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Projeyi sil?</h3><p>Bu işlem geri alınamaz. Proje ve tüm dağıtımları kaldırılır.</p><div class="row" style="justify-content:flex-end"><button class="btn btn-secondary" id="modalClose">İptal</button><button class="btn btn-danger" id="modalOk">Sil</button></div></div></div>
 <script>
-const swatches=[
-  ["--semantic-bg","bg","#0A0A0A"],["--semantic-bg-raised","bg-raised","#111113"],["--semantic-surface","surface","#18181B"],["--semantic-border","border","#27272A"],
-  ["--semantic-text","text","#EDEDED"],["--semantic-text-muted","text-muted","#A1A1AA"],["--semantic-accent","accent","#7C3AED"],["--semantic-link","link","#A78BFA"],
-  ["--semantic-accent-2","accent-2","#F97316"],["--semantic-accent-2-text","accent-2-text","#FDBA74"],["--semantic-danger","danger","#EF4444"],["--semantic-success","success","#22C55E"]
-];
-const sw=document.getElementById("swatches");
-swatches.forEach(([v,n,h])=>{const d=document.createElement("div");d.className="swatch";d.innerHTML=`<div style="background:var(${v})"></div><div><span style="font-size:var(--font-size-sm);font-weight:500">${n}</span><span class="mono" style="color:var(--semantic-text-muted)">${h}</span></div>`;sw.appendChild(d)});
-
-const menu=document.getElementById("menu");
-document.getElementById("menuBtn").addEventListener("click",e=>{e.stopPropagation();menu.classList.toggle("open")});
-document.addEventListener("click",()=>menu.classList.remove("open"));
-
-const ov=document.getElementById("overlay");
-const close=()=>ov.classList.remove("open");
-document.getElementById("modalBtn").addEventListener("click",()=>ov.classList.add("open"));
-document.getElementById("modalClose").addEventListener("click",close);
-document.getElementById("modalOk").addEventListener("click",close);
-ov.addEventListener("click",e=>{if(e.target===ov)close()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();menu.classList.remove("open")}});
-
-const items=["apeiron","lismic","osiris","interpres","markup-aio","spc26"];
-const list=document.getElementById("list");
-function render(){list.innerHTML="";items.forEach((t,i)=>{const li=document.createElement("li");li.style.setProperty("--i",i);li.innerHTML=`<span>${t}</span><span class="mono" style="color:var(--semantic-text-muted)">#${i+1}</span>`;list.appendChild(li)})}
-render();
-document.getElementById("replay").addEventListener("click",render);
+const swatches=[["--semantic-bg","bg","#0A0A0A"],["--semantic-bg-raised","bg-raised","#111113"],["--semantic-surface","surface","#18181B"],["--semantic-border","border","#27272A"],["--semantic-text","text","#EDEDED"],["--semantic-text-muted","text-muted","#A1A1AA"],["--semantic-accent","accent","#7C3AED"],["--semantic-link","link","#A78BFA"],["--semantic-accent-2","accent-2","#F97316"],["--semantic-accent-2-text","accent-2-text","#FDBA74"],["--semantic-danger","danger","#EF4444"],["--semantic-success","success","#22C55E"]];
+const sw=document.getElementById("swatches");swatches.forEach(([v,n,h])=>{const d=document.createElement("div");d.className="swatch";d.innerHTML=`<div style="background:var(${v})"></div><div><span style="font-size:var(--font-size-sm);font-weight:500">${n}</span><span class="mono" style="color:var(--semantic-text-muted)">${h}</span></div>`;sw.appendChild(d)});
+const menu=document.getElementById("menu");document.getElementById("menuBtn").addEventListener("click",e=>{e.stopPropagation();menu.classList.toggle("open")});document.addEventListener("click",()=>menu.classList.remove("open"));
+const ov=document.getElementById("overlay");const close=()=>ov.classList.remove("open");document.getElementById("modalBtn").addEventListener("click",()=>ov.classList.add("open"));document.getElementById("modalClose").addEventListener("click",close);document.getElementById("modalOk").addEventListener("click",close);ov.addEventListener("click",e=>{if(e.target===ov)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();menu.classList.remove("open")}});
+const items=["apeiron","lismic","osiris","interpres","markup-aio","spc26"];const list=document.getElementById("list");function render(){list.innerHTML="";items.forEach((t,i)=>{const li=document.createElement("li");li.style.setProperty("--i",i);li.innerHTML=`<span>${t}</span><span class="mono" style="color:var(--semantic-text-muted)">#${i+1}</span>`;list.appendChild(li)})}render();document.getElementById("replay").addEventListener("click",render);
 </script>
 </body>
 </html>
