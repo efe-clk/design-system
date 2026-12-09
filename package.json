@@ -9,6 +9,5 @@
   },
   "devDependencies": {
     "style-dictionary": "^5.8.0"
-  },
-  "x-release": "Sürüm yükseltmek için yalnızca 'version' alanını değiştirin; main'e push'ta .github/workflows/release.yml v<version> etiketini ve GitHub Release'i otomatik oluşturur."
+  }
 }
