@@ -4,10 +4,12 @@ Bu repo bir görsel dil. Onu kullanan her proje aynı kimliği taşır ama birbi
 
 ## Önce oku
 1. `DESIGN.md`: üç katman (sabit, esnek, serbest).
-2. `build/tokens.css`: CSS değişkenleri. Projelerde şu satırla gelir:
+2. `build/tokens.css`: CSS değişkenleri. `build/components.css`: hazır bileşenler (buton, kart, etiket, form, menü, modal) ve `--z-index-*` / `--breakpoint-*` değişkenleri. Projelerde şu satırlarla gelir:
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/efe-clk/design-system@main/build/tokens.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/efe-clk/design-system@v0.1.0/build/tokens.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/efe-clk/design-system@v0.1.0/build/components.css">
    ```
+   Bileşenleri yeniden yazma; gerekiyorsa `components.css` üzerine sınıf ekle.
 
 ## Kesin olanlar (sabit katman)
 - Koyu zemin, açık tema yok.
@@ -17,7 +19,7 @@ Bu repo bir görsel dil. Onu kullanan her proje aynı kimliği taşır ama birbi
 - `prefers-reduced-motion` desteklenir.
 
 ## Varsayılanlar (esnek katman)
-Boşluk, köşe, bileşen ölçüleri ve süreler token'lardan gelir. Projenin bir ihtiyacı varsa değiştir ve kodda bir satırlık yorumla nedenini yaz.
+Boşluk, köşe, bileşen ölçüleri, süreler ve katman sırası (`--z-index-sticky|dropdown|overlay|modal`) token'lardan gelir. Projenin bir ihtiyacı varsa değiştir ve kodda bir satırlık yorumla nedenini yaz. Kırılma noktaları 640 / 760 / 860 px; medya sorgularında bu sayıları kullan (CSS değişkenleri medya sorgusunda çalışmaz).
 
 ## Serbest olanlar
 Yerleşim, illüstrasyon, açılış sahnesi, grafikler, doku, tipografik oyun. Burada:
