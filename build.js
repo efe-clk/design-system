@@ -38,7 +38,7 @@ const sd = new StyleDictionary({
       files: [{
         destination: 'tokens.css',
         format: 'css/variables',
-        options: { outputReferences: true },
+        options: { outputReferences: (token) => (token.$type ?? token.type) !== 'gradient' },
       }],
     },
   },
