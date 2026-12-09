@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="../build/tokens.css">
+<link rel="stylesheet" href="../build/layout.css">
 <style>
 /* VOICE: atölye defteri, kısa ve teknik
    IDEA: sayfa bir devre kartı gibi; bölümler hatlarla bağlı
@@ -20,7 +21,7 @@ body{background:var(--semantic-bg);color:var(--semantic-text);font-family:var(--
 .wrap{max-width:var(--size-page-max);margin:0 auto;padding:0 var(--space-8)}
 @media(max-width:640px){.wrap{padding:0 var(--space-4)}}
 .band{padding:var(--space-16) 0;border-top:var(--border-width-default) solid var(--semantic-border)}
-h1,h2,h3{font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-tight);letter-spacing:-0.02em;text-wrap:balance}
+h1,h2,h3{font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-tight);letter-spacing:var(--font-letter-spacing-tight);text-wrap:balance}
 h2{font-size:clamp(var(--font-size-2xl),3vw,var(--font-size-4xl));margin-bottom:var(--space-2)}
 .sub{color:var(--semantic-text-muted);margin-bottom:var(--space-8);max-width:var(--size-content-max)}
 .mono{font-family:var(--font-family-mono)}
@@ -45,7 +46,7 @@ h2{font-size:clamp(var(--font-size-2xl),3vw,var(--font-size-4xl));margin-bottom:
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--semantic-bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:var(--border-width-default) solid var(--semantic-border)}
+.nav{position:sticky;top:0;z-index:var(--z-index-sticky);background:color-mix(in srgb,var(--semantic-bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:var(--border-width-default) solid var(--semantic-border)}
 .nav .wrap{display:flex;align-items:center;gap:var(--space-6);height:64px}
 .logo{display:flex;align-items:center;gap:var(--space-3);color:var(--semantic-text);text-decoration:none;font-weight:var(--font-weight-semibold)}
 .logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-md);background:var(--semantic-accent);color:var(--semantic-on-accent);font-family:var(--font-family-mono);font-size:var(--font-size-xs)}
