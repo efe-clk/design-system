@@ -34,7 +34,15 @@ Bir projede kullanmak için iki dosya sırayla eklenir. Yalnızca değişkenler 
 
 Sonra değişkenler doğrudan kullanılır: `var(--semantic-accent)`, `var(--space-4)`, `var(--radius-md)`, `var(--z-index-modal)`. Bileşen sınıfları: `.btn .btn-primary|secondary|ghost|danger`, `.card`, `.badge`, `.tag`, `.field .input`, `.menu`, `.overlay .modal`.
 
-Sürüm etiketi (`@v0.1.0`) CDN önbelleğini ve kıran değişiklikleri kontrol altında tutar. Yeni sürümde `package.json` sürümü artırılır, etiket atılır ve bu bağlantılar güncellenir.
+## Yeni sürüm yayınlama
+
+Sürüm etiketi (`@v0.1.0`) CDN önbelleğini ve kıran değişiklikleri kontrol altında tutar. Etiket elle atılmaz:
+
+1. `package.json` içindeki `version` artırılır (ör. `0.2.0`).
+2. README ve AGENTS.md'deki CDN bağlantıları aynı sürüme güncellenir.
+3. Değişiklik `main`'e girdiğinde `.github/workflows/release.yml` `v0.2.0` etiketini ve `build/` dosyaları ekli GitHub Release'i otomatik oluşturur.
+
+Var olan bir etiket yeniden oluşturulmaz; yayınlanmış bir sürümün içeriği değişmez.
 
 ## Önizleme
 
