@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tokens:
-    name: Token çıktısı güncel mi
+    name: Üretilen çıktılar güncel mi
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,12 +22,12 @@ jobs:
 
       - run: npm ci --ignore-scripts
 
-      - name: Token'ları derle
+      - name: Token'ları ve bileşen paketini derle
         run: npm run build
 
       - name: İşlenmiş çıktı derlemeyle aynı mı
         run: |
-          if ! git diff --exit-code -- build/tokens.css typst/themes/ds/assets/css/_tokens.css; then
-            echo "::error::Üretilen CSS, tokens.json ile uyuşmuyor. Yerelde 'npm run build' çalıştırıp sonucu işleyin."
+          if ! git diff --exit-code -- build/ typst/themes/ds/assets/css/_tokens.css; then
+            echo "::error::build/ altındaki dosyalar kaynakla uyuşmuyor. Yerelde 'npm run build' çalıştırıp sonucu işleyin."
             exit 1
           fi

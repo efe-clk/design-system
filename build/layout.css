@@ -1,0 +1,14 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --breakpoint-sm: 640px; /** Telefon ve dar ekran */
+  --breakpoint-md: 760px; /** Gezinmenin dar ekran düzenine geçtiği eşik */
+  --breakpoint-lg: 860px; /** İki sütunlu yerleşimlerin tek sütuna geçtiği eşik */
+  --z-index-base: 0;
+  --z-index-sticky: 20;
+  --z-index-dropdown: 30;
+  --z-index-overlay: 40;
+  --z-index-modal: 50;
+}
