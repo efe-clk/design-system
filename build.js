@@ -21,7 +21,6 @@ StyleDictionary.registerTransform({
   type: 'value',
   filter: (t) => t.path.includes('letter-spacing'),
   transform: (t) => {
-    // Değer { value, unit } nesnesi, düz sayı ya da "-0.02em" gibi bir metin olabilir
     const raw = t.original.$value ?? t.original.value;
     const n = Number(raw && typeof raw === 'object' ? raw.value : Number.parseFloat(raw));
     if (!Number.isFinite(n)) throw new Error(`Harf aralığı okunamadı: ${t.path.join('.')}`);
@@ -29,7 +28,7 @@ StyleDictionary.registerTransform({
   },
 });
 
-const sd = new StyleDictionary({
+const tokens = new StyleDictionary({
   source: ['tokens.json'],
   platforms: {
     css: {
@@ -44,7 +43,22 @@ const sd = new StyleDictionary({
   },
 });
 
-await sd.buildAllPlatforms();
+const layout = new StyleDictionary({
+  source: ['layout.tokens.json'],
+  platforms: {
+    css: {
+      transformGroup: 'css',
+      buildPath: 'build/',
+      files: [{ destination: 'layout.css', format: 'css/variables' }],
+    },
+  },
+});
 
-// Typst teması aynı üretilen dosyayı kullanır; iki kopyanın ayrışmasını engeller.
+await tokens.buildAllPlatforms();
+await layout.buildAllPlatforms();
+
+// Dağıtılan bileşen dosyası kaynaktan üretilir; doğrudan build/ altında düzenlenmez.
+await copyFile('src/components.css', 'build/components.css');
+
+// Typst teması aynı üretilen token dosyasını kullanır; iki kopyanın ayrışmasını engeller.
 await copyFile('build/tokens.css', 'typst/themes/ds/assets/css/_tokens.css');
