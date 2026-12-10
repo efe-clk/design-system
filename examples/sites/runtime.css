@@ -1,0 +1,15 @@
+/* Shared accessibility and interaction helpers. Visual expression stays inside each site. */
+.skip-link{position:fixed;left:var(--space-4);top:var(--space-4);z-index:var(--z-index-modal);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);background:var(--semantic-accent);color:var(--semantic-on-accent);text-decoration:none;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.nav-toggle{display:none;width:var(--size-control);height:var(--size-control);padding:0;border:var(--border-width-default) solid var(--semantic-border-strong);border-radius:var(--radius-md);background:transparent;color:var(--semantic-text);cursor:pointer}
+.nav-toggle svg{width:18px;height:18px;margin:auto;stroke:currentColor;fill:none;stroke-width:2}
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity var(--motion-transition-page),transform var(--motion-transition-page)}
+[data-reveal].is-visible{opacity:1;transform:none}
+[data-panel][hidden]{display:none!important}
+.form-note{min-height:24px;margin-top:var(--space-3);color:var(--semantic-accent-2-text);font-size:var(--font-size-sm)}
+.inline-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-6)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.nav-toggle{display:grid;margin-left:auto}.nav .links{display:none}.nav.is-open .links{display:flex;position:absolute;left:var(--space-4);right:var(--space-4);top:calc(100% + var(--space-2));z-index:var(--z-index-dropdown);flex-direction:column;margin:0;padding:var(--space-2);border:var(--border-width-default) solid var(--semantic-border);border-radius:var(--radius-lg);background:var(--semantic-surface);box-shadow:var(--shadow-md)}.nav.is-open .links a{padding:var(--space-3)}.nav .nav-cta{display:none}}
+@media(max-width:640px){.inline-fields{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none}}
